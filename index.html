@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR" data-lt-installed="true" data-qb-installed="true"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SCP Foundation — Amnestic Inventory System</title>
+<title>SCPF - Armazenamento DMm</title>
 <style>
   :root {
     --bg:#000; --panel:#0a0a0a; --border:#1a1a1a; --border-bright:#333;
@@ -14,13 +12,10 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-height:100vh;}
-
-  /* ── LOGIN ── */
   #login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
   .login-box{width:100%;max-width:440px;border:1px solid var(--border-bright);background:var(--panel);padding:32px 28px;}
   .login-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:28px;gap:8px;}
-  .scp-seal{width:80px;height:80px;border:3px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--accent);position:relative;}
-  .scp-seal::after{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid #400;}
+  .scp-seal{width:80px;height:80px;display:flex;align-items:center;justify-content:center;position:relative;}
   .login-title{font-size:12px;text-align:center;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;}
   .login-subtitle{font-size:16px;color:var(--text-bright);text-transform:uppercase;letter-spacing:4px;text-align:center;}
   .form-group{margin-bottom:14px;}
@@ -31,30 +26,18 @@
   .btn:hover{background:#900;}
   .error-msg{color:var(--accent2);font-size:11px;margin-top:10px;text-align:center;min-height:16px;text-transform:uppercase;letter-spacing:1px;}
   .login-footer{text-align:center;font-size:10px;color:#333;margin-top:12px;text-transform:uppercase;letter-spacing:1px;}
-  .login-divider{border:none;border-top:1px solid #1a1a1a;margin:14px 0;}
-
-  /* ── APP ── */
   #app{display:none;flex-direction:column;min-height:100vh;}
   .header{height:56px;border-bottom:1px solid var(--border-bright);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--panel);position:sticky;top:0;z-index:100;gap:12px;}
   .header-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
   .header-scp{font-size:18px;font-weight:900;color:var(--accent);white-space:nowrap;}
   .header-title{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .header-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-  .user-badge{font-size:11px;color:var(--text-dim);border:1px solid var(--border-bright);padding:4px 8px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;}
-  .badge-amnestic{border-color:#555;color:#aaa;}
-  .badge-mnestic{border-color:#4488ff;color:#88bbff;}
-  .badge-o5{border-color:#ff4400;color:#ff8866;}
-  .badge-admin{border-color:var(--yellow);color:var(--yellow);}
+  .user-badge{font-size:11px;color:var(--text-dim);border:1px solid var(--border-bright);padding:4px 8px;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis;}
+  .badge-amnestic{border-color:#555;color:#aaa;}.badge-mnestic{border-color:#4488ff;color:#88bbff;}.badge-o5{border-color:#ff4400;color:#ff8866;}.badge-admin{border-color:var(--yellow);color:var(--yellow);}
   .logout-btn{background:none;border:1px solid var(--border-bright);color:var(--text-dim);font-family:var(--font-mono);font-size:11px;padding:4px 8px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;}
   .logout-btn:hover{border-color:var(--accent);color:var(--accent);}
-
-  /* sync */
   #sync-status{font-size:10px;color:#333;text-align:right;padding:3px 16px;text-transform:uppercase;letter-spacing:1px;min-height:16px;}
-  #sync-status.synced{color:var(--green);}
-  #sync-status.syncing{color:var(--yellow);}
-  #sync-status.error{color:var(--accent2);}
-
-  /* ── NAV ── */
+  #sync-status.synced{color:var(--green);}#sync-status.syncing{color:var(--yellow);}#sync-status.error{color:var(--accent2);}
   .nav-tabs{display:flex;border-bottom:1px solid var(--border-bright);background:var(--panel);overflow-x:auto;scrollbar-width:none;}
   .nav-tabs::-webkit-scrollbar{display:none;}
   .nav-tab{padding:10px 14px;font-size:11px;color:var(--text-dim);cursor:pointer;text-transform:uppercase;letter-spacing:2px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-mono);}
@@ -66,16 +49,11 @@
   .nav-tab.tab-ennui.active{color:#ff5533;border-bottom-color:#ff3300;}
   @keyframes mnesticPulse{0%,100%{text-shadow:0 0 4px #4488ff55}50%{text-shadow:0 0 10px #4488ffaa}}
   @keyframes ennuiTabPulse{0%,100%{color:#ff2200;text-shadow:0 0 6px #ff2200aa}50%{color:#ff5533;text-shadow:0 0 14px #ff4400cc}}
-
-  /* ── CONTENT ── */
   .content{flex:1;padding:16px;}
   .section-header{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--text-dim);border-bottom:1px solid var(--border-bright);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
   .section-header .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
   .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;}
-
-  /* ── CARDS ── */
   .amnestic-card{border:1px solid var(--border-bright);background:var(--panel);display:flex;flex-direction:column;}
-  .amnestic-card.ennui-card{border-color:#ff330055;box-shadow:0 0 12px #ff110022;}
   .amnestic-card.mnestic-card{border-color:#224488;box-shadow:0 0 10px #002244;}
   .amnestic-card.fatal-card{border-color:#660000;box-shadow:0 0 16px #33000033;}
   .card-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border);background:#0d0d0d;}
@@ -89,9 +67,8 @@
   .vial::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:8px;height:5px;background:inherit;border-radius:1px;border:1px solid rgba(255,255,255,.15);border-bottom:none;}
   .empty-shelf{color:#333;font-size:11px;text-align:center;width:100%;padding:16px 0;text-transform:uppercase;letter-spacing:2px;}
   .card-footer{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-  .stock-info{font-size:12px;}
-  .stock-count{font-weight:700;}
-  .stock-ok{color:var(--green);} .stock-warn{color:var(--yellow);} .stock-empty{color:var(--accent2);}
+  .stock-info{font-size:12px;}.stock-count{font-weight:700;}
+  .stock-ok{color:var(--green);}.stock-warn{color:var(--yellow);}.stock-empty{color:var(--accent2);}
   .take-controls{display:flex;gap:4px;align-items:center;}
   .take-input{width:48px;background:#050505;border:1px solid var(--border-bright);color:var(--text-bright);font-family:var(--font-mono);font-size:12px;padding:4px 6px;text-align:center;outline:none;}
   .take-btn{background:var(--accent);color:#fff;border:none;font-family:var(--font-mono);font-size:11px;padding:5px 8px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;position:relative;overflow:hidden;min-width:82px;text-align:center;line-height:1.4;}
@@ -99,52 +76,38 @@
   .take-btn:disabled{background:#1a1a1a;color:#555;cursor:not-allowed;}
   .take-btn.on-cooldown{background:#1a0000!important;color:var(--accent2)!important;cursor:not-allowed;}
   .cooldown-bar{position:absolute;bottom:0;left:0;height:3px;background:var(--accent2);pointer-events:none;}
-
-  /* ── ENNUI ── */
   .ennui-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 140px);padding:24px 16px;}
-  .ennui-no-access{text-align:center;border:1px solid #330000;background:#060000;padding:40px 32px;max-width:420px;}
-  .ennui-no-access .icon{font-size:36px;margin-bottom:12px;}
-  .ennui-no-access h2{color:#661100;font-size:13px;text-transform:uppercase;letter-spacing:4px;margin-bottom:8px;}
-  .ennui-no-access p{color:#441100;font-size:11px;letter-spacing:1px;line-height:1.8;}
-
   .ennui-protocol-box{width:100%;max-width:540px;border:2px solid #ff2200;background:#060000;padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:24px;animation:ennuiBorderPulse 1.6s ease-in-out infinite;position:relative;text-align:center;}
   @keyframes ennuiBorderPulse{0%,100%{box-shadow:0 0 20px #ff220055,0 0 60px #ff110022;border-color:#ff2200}50%{box-shadow:0 0 50px #ff3300aa,0 0 100px #ff220044;border-color:#ff5533}}
   .e-corner{position:absolute;width:16px;height:16px;border-color:#ff4400;border-style:solid;}
-  .e-corner.tl{top:-2px;left:-2px;border-width:3px 0 0 3px;} .e-corner.tr{top:-2px;right:-2px;border-width:3px 3px 0 0;}
-  .e-corner.bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px;} .e-corner.br{bottom:-2px;right:-2px;border-width:0 3px 3px 0;}
+  .e-corner.tl{top:-2px;left:-2px;border-width:3px 0 0 3px;}.e-corner.tr{top:-2px;right:-2px;border-width:3px 3px 0 0;}
+  .e-corner.bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px;}.e-corner.br{bottom:-2px;right:-2px;border-width:0 3px 3px 0;}
   .ennui-protocol-box h2{color:#ff3300;font-size:14px;text-transform:uppercase;letter-spacing:6px;text-shadow:0 0 20px #ff330066;}
   .ennui-protocol-box .sub{color:#661100;font-size:10px;letter-spacing:3px;text-transform:uppercase;}
   .ennui-warning-txt{color:#883322;font-size:11px;line-height:1.8;border:1px solid #330000;background:#0a0000;padding:12px 16px;width:100%;text-align:left;}
   .ennui-warning-txt span{color:#ff4400;}
-
   .ennui-activate-btn{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#330000,#0d0000);border:4px solid #ff2200;color:#ff3300;font-family:var(--font-mono);font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:4px;cursor:pointer;transition:all .2s;animation:bigBtnPulse 2s ease-in-out infinite;line-height:1.4;}
   @keyframes bigBtnPulse{0%,100%{box-shadow:0 0 30px #ff220055,inset 0 0 20px #1a000044}50%{box-shadow:0 0 60px #ff3300aa,inset 0 0 40px #2a000066}}
   .ennui-activate-btn:hover:not(:disabled){background:radial-gradient(circle at 35% 35%,#550000,#1a0000);color:#ff6644;box-shadow:0 0 80px #ff440099;transform:scale(1.04);}
   .ennui-activate-btn:disabled{cursor:not-allowed;opacity:.35;animation:none;}
-
-  /* ── BLACKOUT ── */
+  .ennui-auth-form{width:100%;display:flex;flex-direction:column;gap:14px;}
+  .ennui-auth-form .ef-label{display:block;font-size:10px;color:#770000;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px;}
+  .ennui-auth-form input,.ennui-auth-form textarea{width:100%;background:#0a0000;border:1px solid #330000;color:#ffaaaa;font-family:var(--font-mono);font-size:13px;padding:9px 11px;outline:none;transition:border-color .15s;resize:none;}
+  .ennui-auth-form input:focus,.ennui-auth-form textarea:focus{border-color:#ff2200;box-shadow:0 0 8px #ff220033;}
+  .ennui-auth-btn{width:100%;padding:13px;background:#1a0000;color:#ff2200;border:2px solid #660000;font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:4px;cursor:pointer;font-weight:900;animation:authBtnPulse 1.8s ease-in-out infinite;}
+  .ennui-auth-btn:hover{background:#2a0000;}
+  @keyframes authBtnPulse{0%,100%{box-shadow:0 0 8px #ff000044;border-color:#660000;}50%{box-shadow:0 0 22px #ff000088,0 0 40px #ff000022;border-color:#cc0000;}}
+  .ennui-auth-error{color:#ff6666;font-size:11px;text-align:center;text-transform:uppercase;letter-spacing:2px;min-height:16px;}
   #blackout{position:fixed;inset:0;background:#000;z-index:9999;display:none;}
   #blackout.active{display:block;}
-
-  /* ── ADMIN ── */
   .admin-section{margin-bottom:28px;}
   .section-title{font-size:12px;text-transform:uppercase;letter-spacing:3px;color:var(--yellow);border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:12px;}
-  .firebase-setup{border:1px solid #333;background:#0d0d0d;padding:16px;margin-bottom:20px;}
-  .firebase-setup.connected{border-color:#224400;}
-  .setup-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-  @media(max-width:560px){.setup-fields{grid-template-columns:1fr;}}
-  .setup-label{display:block;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:5px;}
-  .setup-input{width:100%;background:#050505;border:1px solid var(--border-bright);color:var(--text-bright);font-family:var(--font-mono);font-size:12px;padding:8px 10px;outline:none;}
+  .firebase-setup{border:1px solid #224400;background:#0d0d0d;padding:16px;margin-bottom:20px;}
   .setup-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-  .setup-btn{background:#004400;border:1px solid var(--green);color:var(--green);font-family:var(--font-mono);font-size:11px;padding:6px 12px;cursor:pointer;text-transform:uppercase;letter-spacing:2px;}
-  .setup-btn:hover{background:#006600;}
-  .setup-btn.red{background:#1a0000;border-color:#660000;color:#aa3333;}
-  .setup-btn.red:hover{background:#330000;}
-  .setup-btn.grey{background:#111;border-color:#444;color:#888;}
-  .setup-btn.grey:hover{background:#1a1a1a;}
+  .setup-btn{background:#111;border:1px solid #444;color:#888;font-family:var(--font-mono);font-size:11px;padding:6px 12px;cursor:pointer;text-transform:uppercase;letter-spacing:2px;}
+  .setup-btn:hover{background:#1a1a1a;}
   .setup-status{font-size:11px;color:#555;letter-spacing:1px;}
   .setup-info{font-size:11px;color:var(--text-dim);line-height:1.9;margin-bottom:14px;}
-  .setup-info a{color:#88aaff;}
   .restock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
   .restock-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border-bright);padding:8px 10px;background:var(--panel);}
   .restock-label{flex:1;font-size:12px;}
@@ -152,34 +115,68 @@
   .restock-input{width:56px;background:#050505;border:1px solid var(--border-bright);color:var(--text-bright);font-family:var(--font-mono);font-size:12px;padding:4px 6px;text-align:center;outline:none;}
   .restock-btn{background:#004400;border:1px solid var(--green);color:var(--green);font-family:var(--font-mono);font-size:11px;padding:4px 8px;cursor:pointer;text-transform:uppercase;}
   .restock-btn:hover{background:#006600;}
-
-  /* ── LOG ── */
   .log-wrapper{overflow-x:auto;}
   .log-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px;}
   .log-table th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border-bright);color:var(--text-dim);font-size:10px;text-transform:uppercase;letter-spacing:2px;background:#0d0d0d;}
   .log-table td{padding:6px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
   .log-table tr:hover td{background:#0a0a0a;}
-  .log-enter{color:var(--green);} .log-take{color:var(--blue);} .log-fail{color:var(--accent2);} .log-admin{color:var(--yellow);} .log-ennui{color:#ff6600;}
+  .log-enter{color:var(--green);}.log-take{color:var(--blue);}.log-fail{color:var(--accent2);}.log-admin{color:var(--yellow);}.log-ennui{color:#ff6600;}
   .log-time{color:var(--text-dim);white-space:nowrap;font-size:10px;}
   .clear-btn{background:none;border:1px solid #444;color:#666;font-family:var(--font-mono);font-size:10px;padding:3px 8px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;float:right;margin-top:-28px;}
   .clear-btn:hover{border-color:var(--accent2);color:var(--accent2);}
-
-  /* ── TOAST ── */
   #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#111;border:1px solid var(--border-bright);color:var(--text-bright);font-family:var(--font-mono);font-size:12px;padding:10px 16px;text-align:center;opacity:0;transition:all .25s;pointer-events:none;z-index:9998;max-width:320px;white-space:pre-wrap;}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  #toast.toast-ok{border-color:var(--green);} #toast.toast-err{border-color:var(--accent2);} #toast.toast-warn{border-color:var(--yellow);}
-
+  #toast.toast-ok{border-color:var(--green);}#toast.toast-err{border-color:var(--accent2);}#toast.toast-warn{border-color:var(--yellow);}
   @keyframes iconFlicker{0%,92%,100%{opacity:1}93%{opacity:.2}94%{opacity:1}96%{opacity:.1}97%{opacity:1}}
+
+  /* ── ENNUI SIREN ── */
+  #ennui-siren{position:fixed;inset:0;pointer-events:none;z-index:8000;display:none;}
+  #ennui-siren.active{display:block;}
+  .siren-left,.siren-right{position:absolute;top:0;bottom:0;width:38%;opacity:0;}
+  .siren-left{left:0;background:linear-gradient(90deg,#ff000088 0%,transparent 100%);}
+  .siren-right{right:0;background:linear-gradient(270deg,#ff000088 0%,transparent 100%);}
+  @keyframes sirenLeft{0%,100%{opacity:0}25%{opacity:.85}50%{opacity:0}}
+  @keyframes sirenRight{0%,50%{opacity:0}75%{opacity:.85}100%{opacity:0}}
+  .siren-left.go{animation:sirenLeft 1s ease-in-out infinite;}
+  .siren-right.go{animation:sirenRight 1s ease-in-out infinite;}
+
+  /* ── ENNUI COUNTDOWN OVERLAY ── */
+  #ennui-countdown-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:8500;pointer-events:none;flex-direction:column;gap:12px;}
+  #ennui-countdown-overlay.active{display:flex;}
+  #ennui-countdown-box{background:rgba(0,0,0,.82);border:2px solid #ff2200;padding:28px 48px;text-align:center;box-shadow:0 0 60px #ff220066;}
+  #ennui-countdown-label{font-size:11px;color:#ff4400;text-transform:uppercase;letter-spacing:4px;margin-bottom:8px;}
+  #ennui-countdown-timer{font-size:64px;font-weight:900;color:#ff2200;font-family:'Courier New',monospace;text-shadow:0 0 30px #ff2200aa;letter-spacing:4px;}
+  #ennui-countdown-sub{font-size:11px;color:#660000;text-transform:uppercase;letter-spacing:3px;margin-top:6px;}
+
+  /* ── ENNUI ALERT BANNER (outros dispositivos) ── */
+  #ennui-alert-banner{position:fixed;top:0;left:0;right:0;z-index:9000;display:none;background:#1a0000;border-bottom:3px solid #ff2200;padding:10px 20px;text-align:center;animation:bannerPulse 1s ease-in-out infinite;}
+  #ennui-alert-banner.active{display:block;}
+  @keyframes bannerPulse{0%,100%{background:#1a0000;border-color:#ff2200;}50%{background:#2d0000;border-color:#ff5500;}}
+  #ennui-alert-banner span{color:#ff4400;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:3px;}
+
+  /* ── BLOCKED STATE ── */
+  .ennui-blocked-box{width:100%;max-width:540px;border:2px solid #333;background:#050505;padding:40px 32px;text-align:center;color:#444;font-size:13px;text-transform:uppercase;letter-spacing:4px;line-height:2;}
+  .ennui-blocked-box .b-icon{font-size:48px;margin-bottom:16px;display:block;}
+
+  /* ── COOLDOWN DISPLAY ── */
+  #ennui-cooldown-display{font-size:11px;color:#663300;text-transform:uppercase;letter-spacing:2px;margin-top:8px;min-height:16px;}
+
+  /* ── VOLUME SLIDERS ── */
+  .volume-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border-bright);background:var(--panel);margin-bottom:8px;}
+  .volume-label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;flex:1;}
+  .volume-slider{-webkit-appearance:none;width:140px;height:4px;background:#333;outline:none;border-radius:2px;}
+  .volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#ff2200;cursor:pointer;}
+  .volume-value{font-size:11px;color:#ff4400;width:36px;text-align:right;}
+
   @media(max-width:480px){.header-title{display:none;}.shelf-grid{grid-template-columns:1fr;}.content{padding:10px;}}
 </style>
 </head>
-<body>
+<body cz-shortcut-listen="true">
 
-<!-- LOGIN -->
-<div id="login-screen">
+<div id="login-screen" style="display: none;">
   <div class="login-box">
     <div class="login-logo">
-      <div class="scp-seal">SCP</div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/SCP_Foundation_%28emblem%29.svg" width="72" height="72" style="filter: brightness(0) invert(0) drop-shadow(0px 0px 55px red) drop-shadow(0px 0px 15px red);">   
       <div class="login-subtitle">Foundation</div>
       <div class="login-title">Amnestic Inventory System</div>
     </div>
@@ -197,107 +194,368 @@
   </div>
 </div>
 
-<!-- APP -->
-<div id="app">
+<div id="app" style="display: flex;">
   <div class="header">
     <div class="header-left">
       <div class="header-scp">SCP</div>
       <div class="header-title">Amnestic Inventory System</div>
     </div>
     <div class="header-right">
-      <div class="user-badge" id="header-user-badge"></div>
+      <div class="user-badge badge-admin" id="header-user-badge">super IA (birbo) [Admin]</div>
       <button class="logout-btn" onclick="doLogout()">Sair</button>
     </div>
   </div>
+  <div class="nav-tabs" id="nav-tabs"><button class="nav-tab active" id="tab-inventory">Estoque</button><button class="nav-tab tab-mnestic" id="tab-mnestic">⬡ Mnésticos</button><button class="nav-tab tab-ennui" id="tab-ennui">⚠ PROTOCOLO ENNUI ⚠</button><button class="nav-tab" id="tab-admin">⚙ Admin</button></div>
+  <div id="sync-status" class="synced">✓ Salvo globalmente · 22:40:22</div>
 
-  <div class="nav-tabs" id="nav-tabs">
-    <!-- tabs injected dynamically based on access level -->
-  </div>
-  <div id="sync-status"></div>
-
-  <!-- INVENTORY -->
-  <div class="content" id="content-inventory" style="display:none">
+  <div class="content" id="content-inventory" style="display: block;">
     <div class="section-header"><div class="dot" style="background:#b30000"></div>Amnésticos — Estoque Geral</div>
-    <div class="shelf-grid" id="shelf-grid-amnestic"></div>
+    <div class="shelf-grid" id="shelf-grid-amnestic"><div class="amnestic-card" id="card-A">
+    <div class="card-header">
+      <div class="card-class" style="color:#888">Classe-A</div>
+      <div class="card-name">General Retrograde<br><small style="color:#444">Nível 1</small></div>
+    </div>
+    <div class="card-desc">Remove memórias recentes das últimas 5-6 horas. Uso de campo geral. Administrado via spray nasal ou comprimido. Mais eficaz quando o sujeito relembra as memórias alvo.</div>
+    <div class="shelf-display" id="shelf-A"><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div class="vial" style="background:#2a2a2a;border-color:#888;"></div><div style="font-size:10px;color:#555;align-self:center;padding-left:4px">+24</div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-A">54 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="54" value="1" id="qty-A">
+        <button class="take-btn" id="btn-A" onclick="takeItem('A')">RETIRAR<div class="cooldown-bar" id="cd-A" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-B">
+    <div class="card-header">
+      <div class="card-class" style="color:#4a4">Classe-B</div>
+      <div class="card-name">Regressive Retrograde<br><small style="color:#444">Nível 2</small></div>
+    </div>
+    <div class="card-desc">Apagamento lento e incremental de memórias recentes, avançando retroativamente. Dose de 75mg apaga ~24 horas. Via comprimido ou injeção.</div>
+    <div class="shelf-display" id="shelf-B"><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="vial" style="background:#1a2a1a;border-color:#4a4;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-B">23 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="23" value="1" id="qty-B">
+        <button class="take-btn" id="btn-B" onclick="takeItem('B')">RETIRAR<div class="cooldown-bar" id="cd-B" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-C">
+    <div class="card-header">
+      <div class="card-class" style="color:#44c">Classe-C</div>
+      <div class="card-name">Targeted Retrograde<br><small style="color:#444">Nível 3</small></div>
+    </div>
+    <div class="card-desc">Remoção cirurgicamente precisa de memórias específicas. Requer neuroimagem e estimulação transcraniana. Uso principalmente em instalações.</div>
+    <div class="shelf-display" id="shelf-C"><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="vial" style="background:#1a1a2a;border-color:#44c;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-C">19 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="19" value="1" id="qty-C">
+        <button class="take-btn" id="btn-C" onclick="takeItem('C')">RETIRAR<div class="cooldown-bar" id="cd-C" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-D">
+    <div class="card-header">
+      <div class="card-class" style="color:#ca0">Classe-D</div>
+      <div class="card-name">Progressive Retrograde<br><small style="color:#444">Nível 3</small></div>
+    </div>
+    <div class="card-desc">Apaga memórias mais antigas primeiro, avançando progressivamente. Oposto da Classe-B. Raramente utilizado. Não afeta memórias implícitas.</div>
+    <div class="shelf-display" id="shelf-D"><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="vial" style="background:#2a2a00;border-color:#ca0;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-D">10 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="10" value="1" id="qty-D">
+        <button class="take-btn" id="btn-D" onclick="takeItem('D')">RETIRAR<div class="cooldown-bar" id="cd-D" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-E">
+    <div class="card-header">
+      <div class="card-class" style="color:#f60">Classe-E</div>
+      <div class="card-name">Ennui<br><small style="color:#444">Nível 4</small></div>
+    </div>
+    <div class="card-desc">Induz complacência psicológica com o anômalo. O sujeito interpreta o sobrenatural como absolutamente normal. Administrado via IV. Acesso estritamente restrito.</div>
+    <div class="shelf-display" id="shelf-E"><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="vial" style="background:#1a0800;border-color:#f60;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-E">8 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="8" value="1" id="qty-E">
+        <button class="take-btn" id="btn-E" onclick="takeItem('E')">RETIRAR<div class="cooldown-bar" id="cd-E" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-F">
+    <div class="card-header">
+      <div class="card-class" style="color:#c06">Classe-F</div>
+      <div class="card-name">Fugue<br><small style="color:#444">Nível 4</small></div>
+    </div>
+    <div class="card-desc">Induz amnésia dissociativa profunda. O sujeito esquece sua identidade e pode receber uma nova. Aprovação O5 necessária.</div>
+    <div class="shelf-display" id="shelf-F"><div class="vial" style="background:#2a001a;border-color:#c06;"></div><div class="vial" style="background:#2a001a;border-color:#c06;"></div><div class="vial" style="background:#2a001a;border-color:#c06;"></div><div class="vial" style="background:#2a001a;border-color:#c06;"></div><div class="vial" style="background:#2a001a;border-color:#c06;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-warn" id="sl-F">5 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="5" value="1" id="qty-F">
+        <button class="take-btn" id="btn-F" onclick="takeItem('F')">RETIRAR<div class="cooldown-bar" id="cd-F" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-G">
+    <div class="card-header">
+      <div class="card-class" style="color:#08c">Classe-G</div>
+      <div class="card-name">Gaslighting<br><small style="color:#444">Nível 3</small></div>
+    </div>
+    <div class="card-desc">Causa dúvida sobre a autenticidade de memórias. Derrealiza eventos anômalos, fazendo-os parecer sonhos ou alucinações.</div>
+    <div class="shelf-display" id="shelf-G"><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="vial" style="background:#001a2a;border-color:#08c;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-G">15 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="15" value="1" id="qty-G">
+        <button class="take-btn" id="btn-G" onclick="takeItem('G')">RETIRAR<div class="cooldown-bar" id="cd-G" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-H">
+    <div class="card-header">
+      <div class="card-class" style="color:#aa0">Classe-H</div>
+      <div class="card-name">Anterograde<br><small style="color:#444">Nível 2</small></div>
+    </div>
+    <div class="card-desc">Bloqueia a formação de novas memórias enquanto ativo. Dose de 75mg dura ~24h. Não apaga memórias existentes.</div>
+    <div class="shelf-display" id="shelf-H"><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="vial" style="background:#1a1a00;border-color:#aa0;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-H">12 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="12" value="1" id="qty-H">
+        <button class="take-btn" id="btn-H" onclick="takeItem('H')">RETIRAR<div class="cooldown-bar" id="cd-H" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card" id="card-I">
+    <div class="card-header">
+      <div class="card-class" style="color:#0aa">Classe-I</div>
+      <div class="card-name">Transient Amnesia<br><small style="color:#444">Nível 1</small></div>
+    </div>
+    <div class="card-desc">Induz amnésia transitória bloqueando vias neurais de longo prazo. ~24h de duração.</div>
+    <div class="shelf-display" id="shelf-I"><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="vial" style="background:#0a1a1a;border-color:#0aa;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-I">8 frascos</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="8" value="1" id="qty-I">
+        <button class="take-btn" id="btn-I" onclick="takeItem('I')">RETIRAR<div class="cooldown-bar" id="cd-I" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div></div>
   </div>
 
-  <!-- MNESTICS -->
-  <div class="content" id="content-mnestic" style="display:none">
+  <div class="content" id="content-mnestic" style="display: none;">
     <div class="section-header"><div class="dot" style="background:#4488ff"></div>Agentes Mnésticos — Divisão Antimemética</div>
-    <div class="shelf-grid" id="shelf-grid-mnestic"></div>
+    <div class="shelf-grid" id="shelf-grid-mnestic"><div class="amnestic-card mnestic-card" id="card-W">
+    <div class="card-header">
+      <div class="card-class" style="color:#08f">L-1 ש</div>
+      <div class="card-name">Antimemetic Perception<br><small style="color:#444">Div. Antimemética</small></div>
+    </div>
+    <div class="card-desc">Permite perceber e reter conhecimento de antimemes. Principal droga de campo da Divisão Antimemética. Efeitos: náusea, risco de câncer pancreático, pesadelos.</div>
+    <div class="shelf-display" id="shelf-W"><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="vial" style="background:#001a2a;border-color:#08f;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-W">10 ampolas</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="10" value="1" id="qty-W">
+        <button class="take-btn" id="btn-W" onclick="takeItem('W')">RETIRAR<div class="cooldown-bar" id="cd-W" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card mnestic-card" id="card-X">
+    <div class="card-header">
+      <div class="card-class" style="color:#0ba">L-2 ץ</div>
+      <div class="card-name">Memory Restoration<br><small style="color:#444">Div. Antimemética</small></div>
+    </div>
+    <div class="card-desc">Restaura consciência de antimemes ou memórias suprimidas. Efeito 'whiplash' pode causar danos físicos em doses altas.</div>
+    <div class="shelf-display" id="shelf-X"><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="vial" style="background:#001a1a;border-color:#0ba;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-X">9 ampolas</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="9" value="1" id="qty-X">
+        <button class="take-btn" id="btn-X" onclick="takeItem('X')">RETIRAR<div class="cooldown-bar" id="cd-X" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card mnestic-card" id="card-Y">
+    <div class="card-header">
+      <div class="card-class" style="color:#93c">L-3 מ</div>
+      <div class="card-name">Perfect Recall<br><small style="color:#444">Div. Antimemética</small></div>
+    </div>
+    <div class="card-desc">Concede recall perfeito de todas as memórias adquiridas durante o efeito. Náusea intensa, risco de câncer pancreático.</div>
+    <div class="shelf-display" id="shelf-Y"><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="vial" style="background:#1a001a;border-color:#93c;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-ok" id="sl-Y">8 ampolas</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="8" value="1" id="qty-Y">
+        <button class="take-btn" id="btn-Y" onclick="takeItem('Y')">RETIRAR<div class="cooldown-bar" id="cd-Y" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div><div class="amnestic-card fatal-card" id="card-Z">
+    <div class="card-header">
+      <div class="card-class" style="color:#f22">L-4 א</div>
+      <div class="card-name">Total Recall — FATAL<br><small style="color:#444">O5 APENAS</small></div>
+    </div>
+    <div class="card-desc">⛔ LETAL. Uma dose torna o sujeito incapaz de esquecer qualquer coisa pelo resto da vida. Morte por convulsão em horas. Uso em campo PROIBIDO.</div>
+    <div class="shelf-display" id="shelf-Z"><div class="vial" style="background:#220000;border-color:#f22;"></div><div class="vial" style="background:#220000;border-color:#f22;"></div><div class="shelf-dividers"></div></div>
+    <div class="card-footer">
+      <div class="stock-info">Disponível: <span class="stock-count stock-warn" id="sl-Z">2 ampolas</span></div>
+      <div class="take-controls">
+        <input class="take-input" type="number" min="1" max="2" value="1" id="qty-Z">
+        <button class="take-btn" id="btn-Z" onclick="takeItem('Z')">RETIRAR<div class="cooldown-bar" id="cd-Z" style="width: 0px;"></div></button>
+      </div>
+    </div>
+  </div></div>
   </div>
 
-  <!-- ENNUI -->
-  <div class="content" id="content-ennui" style="display:none">
+  <div class="content" id="content-ennui" style="display: none;">
     <div class="ennui-wrapper">
-      <div class="ennui-protocol-box" id="ennui-protocol-box">
-        <div class="e-corner tl"></div><div class="e-corner tr"></div>
-        <div class="e-corner bl"></div><div class="e-corner br"></div>
-        <div>
-          <div style="font-size:40px;animation:iconFlicker 3s step-end infinite">⚠</div>
-          <h2>Protocolo Ennui</h2>
-          <div class="sub" style="margin-top:6px">Classe-E · Autorização O5 · Nível 5</div>
+      <div id="ennui-auth-gate" style="width:100%;max-width:540px;">
+        <div class="ennui-protocol-box">
+          <div class="e-corner tl"></div><div class="e-corner tr"></div>
+          <div class="e-corner bl"></div><div class="e-corner br"></div>
+          <div>
+            <div style="font-size:40px;animation:iconFlicker 3s step-end infinite">⚠</div>
+            <h2>Protocolo Ennui</h2>
+            <div class="sub" style="margin-top:6px">Autenticação Tripla Obrigatória · O5 / Nível 5</div>
+          </div>
+          <div class="ennui-auth-form">
+            <div>
+              <label class="ef-label">[ Fator I ] Nome do Discord</label>
+              <input type="text" id="ennui-discord" placeholder="usuario#0000" autocomplete="off">
+            </div>
+            <div>
+              <label class="ef-label">[ Fator II ] Motivo Operacional</label>
+              <textarea id="ennui-reason" rows="3" placeholder="Descreva o motivo operacional para ativação do Protocolo Ennui..."></textarea>
+            </div>
+            <div>
+              <label class="ef-label">[ Fator III ] Senha de Nível 5</label>
+              <input type="password" id="ennui-pass" placeholder="••••••••••••••••••••••••">
+            </div>
+            <div class="ennui-auth-error" id="ennui-auth-error"></div>
+            <button class="ennui-auth-btn" onclick="tryEnnuiAuth()">☣ SOLICITAR ACESSO ☣</button>
+          </div>
+          <div style="font-size:10px;color:#440000;letter-spacing:2px;text-transform:uppercase;line-height:1.8;text-align:center;">
+            Tentativas não autorizadas são reportadas<br>automaticamente ao Conselho O5.
+          </div>
         </div>
-        <div class="ennui-warning-txt">
-          <span>⚠ AVISO CRÍTICO:</span> A ativação do Protocolo Ennui disparará transmissão de
-          alerta a todos os agentes durante <span>10 minutos</span> (20 mensagens a cada 30s).
-          O evento é <span>irreversível e auditado</span> pelo Conselho O5.
-        </div>
-        <button class="ennui-activate-btn" id="ennui-activate-btn" onclick="activateEnnui()">ATIVAR</button>
-        <div style="font-size:10px;color:#441100;letter-spacing:2px;text-transform:uppercase">
-          Operador: <span id="ennui-operator" style="color:#883322"></span>
+      </div>
+      <div id="ennui-activate-panel" style="display:none;width:100%;max-width:540px;">
+        <div class="ennui-protocol-box">
+          <div class="e-corner tl"></div><div class="e-corner tr"></div>
+          <div class="e-corner bl"></div><div class="e-corner br"></div>
+          <div>
+            <div style="font-size:40px;animation:iconFlicker 3s step-end infinite">⚠</div>
+            <h2>Protocolo Ennui</h2>
+            <div class="sub" style="margin-top:6px">Classe-E · Autorização O5 · Nível 5</div>
+          </div>
+          <div class="ennui-warning-txt">
+            <span>⚠ AVISO CRÍTICO:</span> A ativação do Protocolo Ennui disparará transmissão de
+            alerta a todos os agentes durante <span>10 minutos</span> (20 mensagens a cada 30s).
+            O evento é <span>irreversível e auditado</span> pelo Conselho O5.
+          </div>
+          <button class="ennui-activate-btn" id="ennui-activate-btn" onclick="activateEnnui()">ATIVAR</button>
+          <div style="font-size:10px;color:#441100;letter-spacing:2px;text-transform:uppercase">
+            Operador: <span id="ennui-operator" style="color:#883322">super IA (birbo)</span>
+          </div>
+          <div id="ennui-cooldown-display"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN -->
-  <div class="content" id="content-admin" style="display:none">
+  <div class="content" id="content-admin" style="display: none;">
     <div class="admin-section">
       <div class="section-title">🌐 Banco de Dados Global — Firebase</div>
-      <div class="firebase-setup" id="firebase-setup-box">
+      <div class="firebase-setup">
+        <div style="background:#001a00;border:1px solid var(--green);padding:8px 12px;font-size:11px;color:var(--green);letter-spacing:1px;margin-bottom:12px;">
+          ✓ Firebase nativo conectado — estoque global ativo em tempo real (SSE push).
+        </div>
         <div class="setup-info">
-          O Firebase permite que o estoque seja <strong style="color:var(--text-bright)">global e em tempo real</strong> — qualquer retirada feita por qualquer usuário aparece instantaneamente para todos.<br><br>
-          <strong style="color:var(--yellow)">Como configurar (5 min, gratuito):</strong><br>
-          1. Acesse <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → crie um projeto<br>
-          2. No menu lateral: <strong>Build → Realtime Database → Create Database</strong><br>
-          3. Escolha "Start in <strong>test mode</strong>" → Create<br>
-          4. Copie a URL do banco (ex: <span style="color:#888">https://meu-projeto-default-rtdb.firebaseio.com</span>)<br>
-          5. Cole abaixo e clique em Salvar:
-        </div>
-        <div id="firebase-connected-banner" style="display:none;background:#001a00;border:1px solid var(--green);padding:8px 12px;font-size:11px;color:var(--green);letter-spacing:1px;margin-bottom:12px;">
-          ✓ Firebase conectado — estoque global ativo em tempo real.
-        </div>
-        <div class="setup-fields">
-          <div>
-            <label class="setup-label">URL do Realtime Database</label>
-            <input class="setup-input" type="text" id="setup-fb-url" placeholder="https://meu-projeto-rtdb.firebaseio.com">
-          </div>
-          <div>
-            <label class="setup-label">Secret / Token de acesso</label>
-            <input class="setup-input" type="password" id="setup-fb-secret" placeholder="(deixe em branco se Test Mode)">
-          </div>
+          Banco de dados Firebase configurado nativamente.<br>
+          URL: <span style="color:#888">https://amnesticstorage-default-rtdb.firebaseio.com</span><br>
+          Todas as retiradas e re-estoques são sincronizados globalmente em tempo real para todos os dispositivos.
         </div>
         <div class="setup-actions">
-          <button class="setup-btn" onclick="saveFirebaseConfig()">✓ Salvar e Conectar</button>
-          <button class="setup-btn grey" onclick="testFirebaseConfig()">⟳ Testar</button>
-          <button class="setup-btn red" onclick="clearFirebaseConfig()">✕ Remover</button>
+          <button class="setup-btn" onclick="testFirebaseNative()">⟳ Testar Conexão</button>
           <span class="setup-status" id="firebase-setup-status"></span>
         </div>
       </div>
     </div>
-
+    <div class="admin-section">
+      <div class="section-title">☣ Controle do Protocolo Ennui</div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #330000;background:#0a0000;">
+        <div style="flex:1;font-size:11px;color:#663300;text-transform:uppercase;letter-spacing:2px;" id="ennui-admin-status">Protocolo inativo.</div>
+        <button onclick="adminResetEnnui()" style="background:#1a0000;border:1px solid #660000;color:#ff4400;font-family:'Courier New',monospace;font-size:11px;padding:6px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:2px;">⛔ Cancelar Protocolo</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <div class="section-title">🔊 Volume — Protocolo Ennui</div>
+      <div class="volume-row">
+        <div class="volume-label">Áudio Ennui (iniciador)</div>
+        <input class="volume-slider" type="range" min="0" max="100" value="80" id="vol-ennui" oninput="setVol('ennui',this.value)">
+        <div class="volume-value" id="vol-ennui-val">80%</div>
+      </div>
+      <div class="volume-row">
+        <div class="volume-label">Alarme (todos os dispositivos)</div>
+        <input class="volume-slider" type="range" min="0" max="100" value="70" id="vol-alarm" oninput="setVol('alarm',this.value)">
+        <div class="volume-value" id="vol-alarm-val">70%</div>
+      </div>
+    </div>
     <div class="admin-section">
       <div class="section-title">Re-estoque</div>
-      <div class="restock-grid" id="restock-grid"></div>
+      <div class="restock-grid" id="restock-grid"><div class="restock-row">
+      <div class="restock-label"><strong style="color:#888">Classe-A</strong><span>54 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-A">
+      <button class="restock-btn" onclick="doRestock('A')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#4a4">Classe-B</strong><span>23 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-B">
+      <button class="restock-btn" onclick="doRestock('B')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#44c">Classe-C</strong><span>19 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-C">
+      <button class="restock-btn" onclick="doRestock('C')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#ca0">Classe-D</strong><span>10 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-D">
+      <button class="restock-btn" onclick="doRestock('D')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#f60">Classe-E</strong><span>8 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-E">
+      <button class="restock-btn" onclick="doRestock('E')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#c06">Classe-F</strong><span>5 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-F">
+      <button class="restock-btn" onclick="doRestock('F')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#08c">Classe-G</strong><span>15 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-G">
+      <button class="restock-btn" onclick="doRestock('G')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#aa0">Classe-H</strong><span>12 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-H">
+      <button class="restock-btn" onclick="doRestock('H')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#0aa">Classe-I</strong><span>8 frascos atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-I">
+      <button class="restock-btn" onclick="doRestock('I')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#08f">L-1 ש</strong><span>10 ampolas atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-W">
+      <button class="restock-btn" onclick="doRestock('W')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#0ba">L-2 ץ</strong><span>9 ampolas atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-X">
+      <button class="restock-btn" onclick="doRestock('X')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><strong style="color:#93c">L-3 מ</strong><span>8 ampolas atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-Y">
+      <button class="restock-btn" onclick="doRestock('Y')">+Adicionar</button>
+    </div><div class="restock-row">
+      <div class="restock-label"><span style="color:#ff4444;font-size:10px">[FATAL] </span><strong style="color:#f22">L-4 א</strong><span>2 ampolas atual</span></div>
+      <input class="restock-input" type="number" min="1" value="10" id="rq-Z">
+      <button class="restock-btn" onclick="doRestock('Z')">+Adicionar</button>
+    </div></div>
     </div>
-
     <div class="admin-section">
-      <div class="section-title">Histórico<button class="clear-btn" onclick="clearLog()">Limpar</button></div>
+      <div class="section-title">Histórico <button class="clear-btn" onclick="clearLog()">Limpar Local</button></div>
       <div class="log-wrapper">
         <table class="log-table">
           <thead><tr><th>Hora</th><th>Usuário</th><th>Evento</th></tr></thead>
-          <tbody id="log-body"></tbody>
+          <tbody id="log-body"><tr><td class="log-time">25/02/2026 17:37:02</td><td style="font-weight:700">superadmin</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">25/02/2026 15:00:52</td><td style="font-weight:700">sfsdf</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">25/02/2026 14:53:40</td><td style="font-weight:700">te</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:23:22</td><td style="font-weight:700">adsadada</td><td class="log-admin">⚙ ⛔ Protocolo Ennui CANCELADO pelo administrador</td></tr><tr><td class="log-time">24/02/2026 20:23:16</td><td style="font-weight:700">adsadada</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 20:22:47</td><td style="font-weight:700">sdadsadsada</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 20:22:39</td><td style="font-weight:700">sdadsadsada</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: pessoa — Motivo: boomadsadasdadsada</td></tr><tr><td class="log-time">24/02/2026 20:22:22</td><td style="font-weight:700">sdadsadsada</td><td class="log-fail">❌ Acesso Ennui negado (1/2) — Discord: pessoa</td></tr><tr><td class="log-time">24/02/2026 20:22:03</td><td style="font-weight:700">sdadsadsada</td><td class="log-admin">⚙ Login — nível O5</td></tr><tr><td class="log-time">24/02/2026 20:21:50</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 20:21:08</td><td style="font-weight:700">We Must Remember#!</td><td class="log-take">📦 Retirou 7 frascos de Classe-B</td></tr><tr><td class="log-time">24/02/2026 20:19:36</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ ⛔ Protocolo Ennui CANCELADO pelo administrador</td></tr><tr><td class="log-time">24/02/2026 20:18:52</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 20:18:03</td><td style="font-weight:700">Zapzap</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 20:17:51</td><td style="font-weight:700">Zapzap</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:28</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:27</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:27</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:27</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:27</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:27</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:26</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:03:25</td><td style="font-weight:700">adadadad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 20:02:53</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ ⛔ Protocolo Ennui CANCELADO pelo administrador</td></tr><tr><td class="log-time">24/02/2026 20:02:49</td><td style="font-weight:700">AnimaEEversonSãoAmigos</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 20:02:47</td><td style="font-weight:700">AnimaEEversonSãoAmigos</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: adadadada — Motivo: dadadadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</td></tr><tr><td class="log-time">24/02/2026 20:02:26</td><td style="font-weight:700">AnimaEEversonSãoAmigos</td><td class="log-fail">❌ Acesso Ennui negado (1/2) — Discord: adadadada</td></tr><tr><td class="log-time">24/02/2026 20:02:06</td><td style="font-weight:700">AnimaEEversonSãoAmigos</td><td class="log-admin">⚙ Login — nível O5</td></tr><tr><td class="log-time">24/02/2026 20:00:59</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ ⛔ Protocolo Ennui CANCELADO pelo administrador</td></tr><tr><td class="log-time">24/02/2026 20:00:38</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 20:00:36</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: teste5555 — Motivo: UEVSRE9BLCBRVUlOVE8gREVVUy4</td></tr><tr><td class="log-time">24/02/2026 19:59:58</td><td style="font-weight:700">Reset40979342</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 19:59:02</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:59:00</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:58:58</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:58:55</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:58:55</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:58:53</td><td style="font-weight:700">Reset40979342</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 19:49:03</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ ⛔ Protocolo Ennui CANCELADO pelo administrador</td></tr><tr><td class="log-time">24/02/2026 19:48:53</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 19:48:05</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 19:47:42</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 19:47:31</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: UEVSRE9BLCBRVUlOVE8gREVVUy4 — Motivo: UEVSRE9BLCBRVUlOVE8gREVVUy4</td></tr><tr><td class="log-time">24/02/2026 19:46:38</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 19:23:09</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 18:57:37</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 18:57:23</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 18:49:30</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 18:49:02</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 18:39:19</td><td style="font-weight:700">oooi logs amnes</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 18:35:38</td><td style="font-weight:700">oooi logs</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 18:11:17</td><td style="font-weight:700">asdad</td><td class="log-fail">❌ Tentativa de login com senha incorreta</td></tr><tr><td class="log-time">24/02/2026 18:08:43</td><td style="font-weight:700">O5</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 18:08:36</td><td style="font-weight:700">O5</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: o55555 — Motivo: super antimeme super super</td></tr><tr><td class="log-time">24/02/2026 18:08:18</td><td style="font-weight:700">O5</td><td class="log-admin">⚙ Login — nível O5</td></tr><tr><td class="log-time">24/02/2026 18:08:01</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 17:28:31</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Re-estocou 10 ampolas de L-1 ש</td></tr><tr><td class="log-time">24/02/2026 17:28:24</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 17:26:49</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-take">📦 Retirou 1 frascos de Classe-C</td></tr><tr><td class="log-time">24/02/2026 17:25:40</td><td style="font-weight:700">Mn3St1C055%SCP</td><td class="log-take">📦 Retirou 1 ampolas de L-2 ץ</td></tr><tr><td class="log-time">24/02/2026 17:25:32</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-take">📦 Retirou 1 frascos de Classe-A</td></tr><tr><td class="log-time">24/02/2026 17:20:01</td><td style="font-weight:700">4mn32t1c033#SCP</td><td class="log-enter">✅ Login — nível AMNESTIC</td></tr><tr><td class="log-time">24/02/2026 17:19:37</td><td style="font-weight:700">Mn3St1C055%SCP</td><td class="log-enter">✅ Login — nível MNESTIC</td></tr><tr><td class="log-time">24/02/2026 17:15:52</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 17:15:50</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: We Must Remember#! — Motivo: We Must Remember#!</td></tr><tr><td class="log-time">24/02/2026 17:15:29</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 17:01:26</td><td style="font-weight:700">We Must Remember#!</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: sdf — Motivo: sdfasdadasdassda</td></tr><tr><td class="log-time">24/02/2026 16:57:56</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Re-estocou 10 frascos de Classe-A</td></tr><tr><td class="log-time">24/02/2026 16:56:34</td><td style="font-weight:700">We Must Remember#!</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 16:26:54</td><td style="font-weight:700">teste super admin pc</td><td class="log-take">📦 Retirou 20 ampolas de Classe-W</td></tr><tr><td class="log-time">24/02/2026 16:26:38</td><td style="font-weight:700">teste super admin pc</td><td class="log-admin">⚙ Re-estocou 10 frascos de Classe-A</td></tr><tr><td class="log-time">24/02/2026 16:20:54</td><td style="font-weight:700">teste super admin pc</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr><tr><td class="log-time">24/02/2026 16:19:50</td><td style="font-weight:700">teste admin pc</td><td class="log-ennui">⚠ ⚠ PROTOCOLO ENNUI ATIVADO</td></tr><tr><td class="log-time">24/02/2026 16:19:32</td><td style="font-weight:700">teste admin pc</td><td class="log-ennui">⚠ Auth Ennui concedida — Discord: super — Motivo: antimeme super perigosooo</td></tr><tr><td class="log-time">24/02/2026 16:18:26</td><td style="font-weight:700">teste admin pc</td><td class="log-admin">⚙ Login — nível O5</td></tr><tr><td class="log-time">01/03/2026 22:40:22</td><td style="font-weight:700">super IA (birbo)</td><td class="log-take">📦 Retirou 14 frascos de Classe-A</td></tr><tr><td class="log-time">01/03/2026 22:39:59</td><td style="font-weight:700">super IA (birbo)</td><td class="log-take">📦 Retirou 1 frascos de Classe-A</td></tr><tr><td class="log-time">01/03/2026 22:39:42</td><td style="font-weight:700">Conscience</td><td class="log-admin">⚙ Login — nível O5</td></tr><tr><td class="log-time">01/03/2026 22:39:19</td><td style="font-weight:700">super IA (birbo)</td><td class="log-admin">⚙ Login — nível ADMIN</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -305,51 +563,73 @@
 </div>
 
 <div id="blackout"></div>
-<div id="toast"></div>
+
+<div id="ennui-siren"><div class="siren-left"></div><div class="siren-right"></div></div>
+<div id="ennui-countdown-overlay">
+  <div id="ennui-countdown-box">
+    <div id="ennui-countdown-label">⚠ PROTOCOLO ENNUI ATIVO ⚠</div>
+    <div id="ennui-countdown-timer">10:00</div>
+    <div id="ennui-countdown-sub">Transmissão em progresso</div>
+  </div>
+</div>
+<div id="ennui-alert-banner"><span>⚠ PROTOCOLO ENNUI ATIVADO — AGENTES: VERIFIQUEM PROTOCOLO ANTIMEMÉTICO IMEDIATAMENTE ⚠</span></div>
+
+<div id="toast" class="">14 frascos de Classe-A retirado(s).</div>
 
 <script>
 // ============================================================
-// Cole a URL do seu Webhook do Discord aqui:
-const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1475898574079529213/OSYboaFzEL-mkq9X8u1Ho7P7nh0vXRq66-YlQbQirOzs0JCdo3CVvdBwQn2qqUVl9xGC";
+// WEBHOOKS DO DISCORD
+// ============================================================
+const DISCORD_WEBHOOK_URL   = "https://discord.com/api/webhooks/1475898574079529213/OSYboaFzEL-mkq9X8u1Ho7P7nh0vXRq66-YlQbQirOzs0JCdo3CVvdBwQn2qqUVl9xGC";
+const DISCORD_WEBHOOK_ENNUI = "https://discord.com/api/webhooks/1475975343830466731/ABjNgOmIkupy3ebBDAauPm5uoXIN_pJ5ngHkAugEU44C2KZ9FW2tf47CJSnbk126NnLI";
+const DISCORD_WEBHOOK_LOGIN = "https://discord.com/api/webhooks/1475975556280619111/oNhKohcfpP_mbfbIBqBCERfbCX52Rt9UKuREK7ln8B5Ysu9p0ftKqJWKQVWI3xzfLYMn";
 // ============================================================
 
-const PASS_AMNESTIC = "4mn32t1c033#SCP";
-const PASS_MNESTIC  = "Mn3St1C055%SCP";
-const PASS_O5       = "REVVUyBOT1MgRVNRVUVDRVUgQVNTSU0gQ09NTyBOw5NTIE8gRVNRVUVDRU1PUw";  // Protocolo Ennui + acesso total
-const PASS_ADMIN    = "We Must Remember#!";   // mesmo que O5, mas mostra painel admin
+// ============================================================
+// FIREBASE — URL NATIVA
+// ============================================================
+const FB_URL = "https://amnesticstorage-default-rtdb.firebaseio.com";
+// ============================================================
 
-// Níveis de acesso: "amnestic" | "mnestic" | "o5" | "admin"
-// admin = mesma senha do O5, mas revela painel de re-estoque
+// ============================================================
+// SENHAS — HIERARQUIA DE ACESSO
+// ============================================================
+const PASS_AMNESTIC       = "4mn32t1c033#SCP";
+const PASS_MNESTIC        = "Mn3St1C055%SCP";
+const PASS_O5             = "REVVUyBOT1MgRVNRVUVDRVUgQVNTSU0gQ09NTyBOw5NTIE8gRVNRVUVDRU1PUw";
+const PASS_ADMIN          = "We Must Remember#!";
+const PASS_ENNUI_ACTIVATE = "UEVSRE9BLCBRVUlOVE8gREVVUy4";
+// ============================================================
 
 const AMNESTICS = [
-  {id:"A",name:"Classe-A",codename:"General Retrograde",    color:"#2a2a2a",stripe:"#888",  unit:"frascos",def:50, cl:"Nível 1",
+  {id:"A",name:"Classe-A",codename:"General Retrograde",    color:"#2a2a2a",stripe:"#888",unit:"frascos",def:50,cl:"Nível 1",
    desc:"Remove memórias recentes das últimas 5-6 horas. Uso de campo geral. Administrado via spray nasal ou comprimido. Mais eficaz quando o sujeito relembra as memórias alvo."},
-  {id:"B",name:"Classe-B",codename:"Regressive Retrograde", color:"#1a2a1a",stripe:"#4a4",  unit:"frascos",def:30, cl:"Nível 1",
+  {id:"B",name:"Classe-B",codename:"Regressive Retrograde", color:"#1a2a1a",stripe:"#4a4",unit:"frascos",def:30,cl:"Nível 1",
    desc:"Apagamento lento e incremental de memórias recentes, avançando retroativamente. Dose de 75mg apaga ~24 horas. Via comprimido ou injeção."},
-  {id:"C",name:"Classe-C",codename:"Targeted Retrograde",   color:"#1a1a2a",stripe:"#44c",  unit:"frascos",def:20, cl:"Nível 2",
+  {id:"C",name:"Classe-C",codename:"Targeted Retrograde",   color:"#1a1a2a",stripe:"#44c",unit:"frascos",def:20,cl:"Nível 2",
    desc:"Remoção cirurgicamente precisa de memórias específicas. Requer neuroimagem e estimulação transcraniana. Uso principalmente em instalações."},
-  {id:"D",name:"Classe-D",codename:"Progressive Retrograde",color:"#2a2a00",stripe:"#ca0",  unit:"frascos",def:10, cl:"Nível 2",
+  {id:"D",name:"Classe-D",codename:"Progressive Retrograde",color:"#2a2a00",stripe:"#ca0",unit:"frascos",def:10,cl:"Nível 2",
    desc:"Apaga memórias mais antigas primeiro, avançando progressivamente. Oposto da Classe-B. Raramente utilizado. Não afeta memórias implícitas."},
-  {id:"E",name:"Classe-E",codename:"Ennui Protocol",        color:"#1a0800",stripe:"#f60",  unit:"frascos",def:8,  cl:"O5 / Nível 5", ennui:true,
-   desc:"⚠ PROTOCOLO ENNUI. Induz complacência psicológica com o anômalo. O sujeito interpreta o sobrenatural como absolutamente normal. Administrado via IV. Acesso estritamente restrito."},
-  {id:"F",name:"Classe-F",codename:"Fugue",                 color:"#2a001a",stripe:"#c06",  unit:"frascos",def:5,  cl:"Nível 4",
-   desc:"Induz amnésia dissociativa profunda. O sujeito esquece sua identidade e pode receber uma nova. Uso em desligamento de pessoal. Aprovação O5 necessária."},
-  {id:"G",name:"Classe-G",codename:"Gaslighting",           color:"#001a2a",stripe:"#08c",  unit:"frascos",def:15, cl:"Nível 3",
+  {id:"E",name:"Classe-E",codename:"Ennui Protocol",        color:"#1a0800",stripe:"#f60",unit:"frascos",def:8, cl:"Nível 5",
+   desc:"Induz complacência psicológica com o anômalo. O sujeito interpreta o sobrenatural como absolutamente normal. Administrado via IV. Acesso estritamente restrito."},
+  {id:"F",name:"Classe-F",codename:"Fugue",                 color:"#2a001a",stripe:"#c06",unit:"frascos",def:5, cl:"Nível 4",
+   desc:"Induz amnésia dissociativa profunda. O sujeito esquece sua identidade e pode receber uma nova. Aprovação O5 necessária."},
+  {id:"G",name:"Classe-G",codename:"Gaslighting",           color:"#001a2a",stripe:"#08c",unit:"frascos",def:15,cl:"Nível 3",
    desc:"Causa dúvida sobre a autenticidade de memórias. Derrealiza eventos anômalos, fazendo-os parecer sonhos ou alucinações."},
-  {id:"H",name:"Classe-H",codename:"Anterograde",           color:"#1a1a00",stripe:"#aa0",  unit:"frascos",def:12, cl:"Nível 2",
+  {id:"H",name:"Classe-H",codename:"Anterograde",           color:"#1a1a00",stripe:"#aa0",unit:"frascos",def:12,cl:"Nível 2",
    desc:"Bloqueia a formação de novas memórias enquanto ativo. Dose de 75mg dura ~24h. Não apaga memórias existentes."},
-  {id:"I",name:"Classe-I",codename:"Transient Retrograde",  color:"#0a1a1a",stripe:"#0aa",  unit:"frascos",def:8,  cl:"Nível 1",
-   desc:"Induz amnésia transitória bloqueando vias neurais de longo prazo. O sujeito fica temporariamente incapaz de recordar o passado. ~24h de duração."},
+  {id:"I",name:"Classe-I",codename:"Transient Amnestic",  color:"#0a1a1a",stripe:"#0aa",unit:"frascos",def:8, cl:"Nível 1",
+   desc:"Induz amnésia transitória bloqueando vias neurais de longo prazo. ~24h de duração."},
 ];
 
 const MNESTICS = [
-  {id:"W",name:"Classe-W",codename:"Antimemetic Perception",color:"#001a2a",stripe:"#08f",unit:"ampolas",def:20,cl:"Div. Antimemética",
+  {id:"W",name:"L-1 ש",codename:"Antimemetic Perception",color:"#001a2a",stripe:"#08f",unit:"ampolas",def:20,cl:"Div. Antimemética",
    desc:"Permite perceber e reter conhecimento de antimemes. Principal droga de campo da Divisão Antimemética. Efeitos: náusea, risco de câncer pancreático, pesadelos."},
-  {id:"X",name:"Classe-X",codename:"Memory Restoration",    color:"#001a1a",stripe:"#0ba",unit:"ampolas",def:10,cl:"Div. Antimemética",
-   desc:"Restaura consciência de antimemes ou memórias suprimidas. Efeito 'whiplash': supressão temporal é revertida abruptamente, podendo causar danos físicos em doses altas."},
-  {id:"Y",name:"Classe-Y",codename:"Perfect Recall",        color:"#1a001a",stripe:"#93c",unit:"ampolas",def:8, cl:"Div. Antimemética",
-   desc:"Concede recall perfeito de todas as memórias adquiridas durante o efeito. Efeitos: náusea intensa, risco de câncer pancreático, pesadelos graves."},
-  {id:"Z",name:"Classe-Z",codename:"Total Recall — FATAL",  color:"#220000",stripe:"#f22",unit:"ampolas",def:2, cl:"O5 APENAS",fatal:true,
+  {id:"X",name:"L-2 ץ",codename:"Memory Restoration",    color:"#001a1a",stripe:"#0ba",unit:"ampolas",def:10,cl:"Div. Antimemética",
+   desc:"Restaura consciência de antimemes ou memórias suprimidas. Efeito 'whiplash' pode causar danos físicos em doses altas."},
+  {id:"Y",name:"L-3 מ",codename:"Perfect Recall",        color:"#1a001a",stripe:"#93c",unit:"ampolas",def:8, cl:"Div. Antimemética",
+   desc:"Concede recall perfeito de todas as memórias adquiridas durante o efeito. Náusea intensa, risco de câncer pancreático."},
+  {id:"Z",name:"L-4 א",codename:"Total Recall — FATAL",  color:"#220000",stripe:"#f22",unit:"ampolas",def:2, cl:"O5 APENAS",fatal:true,
    desc:"⛔ LETAL. Uma dose torna o sujeito incapaz de esquecer qualquer coisa pelo resto da vida. Morte por convulsão em horas. Uso em campo PROIBIDO."},
 ];
 
@@ -357,287 +637,565 @@ const ALL = [...AMNESTICS, ...MNESTICS];
 
 // ── STATE ──
 let currentUser = null, accessLevel = null;
-let stock = {}, accessLog = [], cooldowns = {};
-let globalCooldownUntil = 0; // timestamp — cooldown compartilhado entre TODOS os frascos
-let ennuiInterval = null, ennuiCount = 0;
-let fbUrl = "", fbSecret = "";
+let stock = {}, accessLog = [], globalCooldownUntil = 0;
+let ennuiInterval = null, ennuiCount = 0, ennuiSessionAuth = false;
+let ennuiWrongAttempts = 0, ennuiBrowserBlocked = false;
+let ennuiCooldownUntil = 0, ennuiCountdownTimer = null;
+let alarmInterval = null, alarmAudio = null;
+let volEnnui = 0.8, volAlarm = 0.7;
+let fbEvtSource = null, fbEnnuiSse = null, _pollTimer = null; // FIX: fbEnnuiSse agora é variável de módulo
 
-// ── FIREBASE CONFIG (stored in localStorage) ──
-function loadFirebaseConfig() {
-  try {
-    const c = JSON.parse(localStorage.getItem("scp_fb_cfg")||"{}");
-    fbUrl    = c.url    || "";
-    fbSecret = c.secret || "";
-  } catch(e){ fbUrl=""; fbSecret=""; }
+// ============================================================
+// FIREBASE — FUNÇÕES NATIVAS
+// ============================================================
+async function fbGet(path) {
+  const r = await fetch(FB_URL + path + ".json", {cache:"no-store"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return await r.json();
+}
+async function fbPut(path, value) {
+  const r = await fetch(FB_URL + path + ".json", {
+    method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(value)
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return await r.json();
+}
+async function fbPost(path, value) {
+  const r = await fetch(FB_URL + path + ".json", {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(value)
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return await r.json();
 }
 
-function saveFirebaseConfig() {
-  const url    = (document.getElementById("setup-fb-url")||{}).value||"";
-  const secret = (document.getElementById("setup-fb-secret")||{}).value||"";
-  const st     = document.getElementById("firebase-setup-status");
-  if (!url.trim()) { if(st){st.style.color="#ff4444";st.textContent="Informe a URL do banco.";} return; }
-  fbUrl = url.trim().replace(/\/$/,"");
-  fbSecret = secret.trim();
-  localStorage.setItem("scp_fb_cfg", JSON.stringify({url:fbUrl, secret:fbSecret}));
-  if(st){st.style.color="var(--yellow)";st.textContent="Testando...";}
-  testFirebaseConfig();
-}
-
-async function testFirebaseConfig() {
+async function testFirebaseNative() {
   const st = document.getElementById("firebase-setup-status");
-  const u  = ((document.getElementById("setup-fb-url")||{}).value||"").trim().replace(/\/$/,"") || fbUrl;
-  if (!u) { if(st){st.style.color="#ff4444";st.textContent="Configure a URL primeiro.";} return; }
-  if(st){st.style.color="var(--yellow)";st.textContent="⟳ Testando...";}
+  if (st) { st.style.color="var(--yellow)"; st.textContent="⟳ Testando..."; }
   try {
-    const auth = fbSecret ? `?auth=${fbSecret}` : "";
-    const r = await fetch(`${u}/ping.json${auth}`, {method:"PUT", headers:{"Content-Type":"application/json"}, body:'"ok"'});
-    if (!r.ok) throw new Error("HTTP "+r.status);
-    fbUrl = u;
-    localStorage.setItem("scp_fb_cfg", JSON.stringify({url:fbUrl, secret:fbSecret}));
-    if(st){st.style.color="var(--green)";st.textContent="✓ Conectado! Estoque global ativo.";}
-    updateFbBanner();
-    loadGlobalStock();
+    await fbPut("/scp_test", "ok");
+    if (st) { st.style.color="var(--green)"; st.textContent="✓ Firebase OK — " + new Date().toLocaleTimeString("pt-BR"); }
+    showToast("Firebase conectado e funcionando.", "ok");
   } catch(e) {
-    if(st){st.style.color="#ff4444";st.textContent="✕ Falha: "+e.message+". Verifique a URL e se o banco está em Test Mode.";}
+    if (st) { st.style.color="#ff4444"; st.textContent="✕ " + e.message; }
+    showToast("Erro ao testar Firebase: " + e.message, "err");
   }
 }
 
-function clearFirebaseConfig() {
-  if(!confirm("Remover Firebase? O estoque voltará a ser local.")) return;
-  fbUrl=""; fbSecret="";
-  localStorage.removeItem("scp_fb_cfg");
-  const bi=document.getElementById("setup-fb-url"); if(bi) bi.value="";
-  const bs=document.getElementById("setup-fb-secret"); if(bs) bs.value="";
-  const st=document.getElementById("firebase-setup-status"); if(st) st.textContent="";
-  updateFbBanner();
-  setSyncStatus("","— Armazenamento local");
-}
-
-function updateFbBanner() {
-  const b=document.getElementById("firebase-connected-banner");
-  if(b) b.style.display = fbUrl ? "block":"none";
-  const box=document.getElementById("firebase-setup-box");
-  if(box) box.className = fbUrl ? "firebase-setup connected":"firebase-setup";
-}
-
-function loadSetupInputs() {
-  const bi=document.getElementById("setup-fb-url");    if(bi&&fbUrl)    bi.value=fbUrl;
-  const bs=document.getElementById("setup-fb-secret"); if(bs&&fbSecret) bs.value=fbSecret;
-  updateFbBanner();
-}
-
-// ── GLOBAL STOCK via Firebase ──
-function setSyncStatus(cls,txt) {
-  const el=document.getElementById("sync-status"); if(el){el.className=cls;el.textContent=txt;}
-}
-
+// Carrega estoque global do Firebase
 async function loadGlobalStock() {
-  if (!fbUrl) return;
-  setSyncStatus("syncing","⟳ Sincronizando estoque...");
+  loadVolSettings();
+  setSyncStatus("syncing", "⟳ Carregando estoque global...");
   try {
-    const auth = fbSecret ? `?auth=${fbSecret}` : "";
-    const r = await fetch(`${fbUrl}/stock.json${auth}`);
-    if (!r.ok) throw new Error("HTTP "+r.status);
-    const data = await r.json();
+    const data = await fbGet("/scp_stock");
     if (data && typeof data === "object") {
-      Object.assign(stock, data);
+      ALL.forEach(a => { if (data[a.id] !== undefined) stock[a.id] = data[a.id]; });
       localStorage.setItem("scp_stock_v4", JSON.stringify(stock));
       renderAll();
-      renderAdminRestock();
+      if (accessLevel === "admin") renderAdminRestock();
     }
-    setSyncStatus("synced","✓ Estoque global sincronizado");
+    setSyncStatus("synced", "✓ Sincronizado · " + new Date().toLocaleTimeString("pt-BR"));
   } catch(e) {
-    setSyncStatus("error","⚠ Falha na sincronização — usando cache local");
+    setSyncStatus("error", "⚠ Erro Firebase: " + e.message + " — usando cache local");
+    try { const s = localStorage.getItem("scp_stock_v4"); if(s) Object.assign(stock, JSON.parse(s)); } catch(_) {}
+    renderAll();
   }
 }
 
-async function saveGlobalStock() {
+// Salva item individual no Firebase
+async function patchStockItem(id, value) {
   localStorage.setItem("scp_stock_v4", JSON.stringify(stock));
-  if (!fbUrl) { setSyncStatus("","— Armazenamento local"); return; }
-  setSyncStatus("syncing","⟳ Salvando...");
+  setSyncStatus("syncing", "⟳ Salvando no Firebase...");
   try {
-    const auth = fbSecret ? `?auth=${fbSecret}` : "";
-    await fetch(`${fbUrl}/stock.json${auth}`, {
-      method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(stock)
+    await fbPut("/scp_stock/" + id, value);
+    setSyncStatus("synced", "✓ Salvo globalmente · " + new Date().toLocaleTimeString("pt-BR"));
+  } catch(e) {
+    setSyncStatus("error", "⚠ Erro ao salvar: " + e.message + " (salvo localmente)");
+  }
+}
+
+// ── Aplica estado ennui inicial ao carregar a página (FIX: estado persistido no Firebase) ──
+function applyEnnuiStateFromFirebase(d) {
+  if (!d || !d.active) return;
+  const remMs = d.endsAt - Date.now();
+  if (remMs <= 0) {
+    // Protocolo já expirou, limpa Firebase
+    fbPut("/scp_ennui_active", {active:false}).catch(()=>{});
+    return;
+  }
+  const banner = document.getElementById("ennui-alert-banner");
+  if (banner) banner.classList.add("active");
+  const siren = document.getElementById("ennui-siren");
+  if (siren) {
+    siren.classList.add("active");
+    siren.querySelector(".siren-left").classList.add("go");
+    siren.querySelector(".siren-right").classList.add("go");
+  }
+  document.getElementById("ennui-countdown-overlay").classList.add("active");
+  startEnnuiCountdown(Math.ceil(remMs / 1000));
+  startAlarmLoop();
+  // Atualiza status admin se necessário
+  const statusEl = document.getElementById("ennui-admin-status");
+  if (statusEl) statusEl.textContent = "⚠ PROTOCOLO ATIVO — operador: " + (d.operator || "?");
+}
+
+// SSE — escuta mudanças em tempo real de outros dispositivos
+function startRealtimeListener() {
+  stopRealtimeSync();
+  try {
+    fbEvtSource = new EventSource(FB_URL + "/scp_stock.json?accept=text/event-stream");
+    fbEvtSource.addEventListener("put", e => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.path === "/") {
+          if (msg.data && typeof msg.data === "object") {
+            let changed = false;
+            ALL.forEach(a => {
+              if (msg.data[a.id] !== undefined && msg.data[a.id] !== stock[a.id]) {
+                stock[a.id] = msg.data[a.id]; changed = true;
+              }
+            });
+            if (changed) onStockUpdated();
+          }
+        } else {
+          const key = msg.path.replace("/","");
+          if (msg.data !== null && msg.data !== undefined && stock[key] !== undefined && msg.data !== stock[key]) {
+            stock[key] = msg.data; onStockUpdated();
+          }
+        }
+      } catch(err) {}
     });
-    setSyncStatus("synced","✓ Salvo globalmente");
-  } catch(e) { setSyncStatus("error","⚠ Erro ao salvar globalmente"); }
+    fbEvtSource.addEventListener("patch", e => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.data && typeof msg.data === "object") {
+          let changed = false;
+          Object.keys(msg.data).forEach(k => {
+            if (stock[k] !== undefined && msg.data[k] !== stock[k]) { stock[k] = msg.data[k]; changed = true; }
+          });
+          if (changed) onStockUpdated();
+        }
+      } catch(err) {}
+    });
+    fbEvtSource.onerror = () => { setSyncStatus("error", "⚠ SSE desconectado — reconectando..."); };
+    fbEvtSource.onopen  = () => { setSyncStatus("synced", "✓ Tempo real ativo · Firebase SSE · " + new Date().toLocaleTimeString("pt-BR")); };
+
+    // ── FIX: SSE Ennui agora usa variável de módulo fbEnnuiSse (fechada corretamente no logout) ──
+    fbEnnuiSse = new EventSource(FB_URL + "/scp_ennui_active.json?accept=text/event-stream");
+    fbEnnuiSse.addEventListener("put", ev => {
+      try {
+        const msg = JSON.parse(ev.data);
+        const d = msg.data;
+
+        // FIX: reage ao estado inicial (primeira entrega do SSE ao conectar)
+        if (!d || !d.active) {
+          const sirenEl = document.getElementById("ennui-siren");
+          if (sirenEl && sirenEl.classList.contains("active")) stopEnnuiEffects();
+          return;
+        }
+        applyEnnuiStateFromFirebase(d);
+      } catch(e){}
+    });
+
+    // FIX: carrega estado inicial do Ennui via REST (SSE pode não entregar imediatamente)
+    fbGet("/scp_ennui_active").then(d => applyEnnuiStateFromFirebase(d)).catch(()=>{});
+
+  } catch(err) {
+    _pollTimer = setInterval(() => loadGlobalStock(), 8000);
+    setSyncStatus("syncing", "⟳ Modo polling (8s)...");
+  }
+}
+
+// FIX: stopRealtimeSync agora fecha fbEnnuiSse corretamente
+function stopRealtimeSync() {
+  if (fbEvtSource)  { try { fbEvtSource.close();  } catch(e) {} fbEvtSource  = null; }
+  if (fbEnnuiSse)   { try { fbEnnuiSse.close();   } catch(e) {} fbEnnuiSse   = null; }
+  if (_pollTimer)   { clearInterval(_pollTimer); _pollTimer = null; }
+}
+
+function onStockUpdated() {
+  localStorage.setItem("scp_stock_v4", JSON.stringify(stock));
+  renderAll();
+  if (accessLevel === "admin") renderAdminRestock();
+  setSyncStatus("synced", "✓ Atualizado por outro dispositivo · " + new Date().toLocaleTimeString("pt-BR"));
+}
+
+async function pushLogToFirebase(entry) {
+  try { await fbPost("/scp_log", entry); } catch(e) {}
+}
+async function loadGlobalLog() {
+  try {
+    const data = await fbGet("/scp_log");
+    if (data && typeof data === "object") {
+      const entries = Object.values(data);
+      entries.sort((a,b) => (b.time||"").localeCompare(a.time||""));
+      accessLog = entries;
+      localStorage.setItem("scp_log_v4", JSON.stringify(accessLog));
+      refreshLog();
+    }
+  } catch(e) {}
 }
 
 // ── DISCORD ──
-async function sendWebhook(msg) {
-  if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL==="SEU_WEBHOOK_AQUI") return;
+async function sendWebhook(msg, url) {
+  const target = url || DISCORD_WEBHOOK_URL;
+  if (!target) return;
   try {
-    await fetch(DISCORD_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:msg})});
-  } catch(e){}
+    await fetch(target, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({content:msg})});
+  } catch(e) {}
 }
 
 // ── LOG ──
-function addLog(type,user,detail) {
-  const now=new Date();
-  const ts=now.toLocaleDateString("pt-BR")+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  accessLog.unshift({type,user,detail,time:ts});
-  if(accessLog.length>300) accessLog.pop();
-  localStorage.setItem("scp_log_v4",JSON.stringify(accessLog));
+function addLog(type, user, detail) {
+  const now = new Date();
+  const ts  = now.toLocaleDateString("pt-BR") + " " + now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const entry = {type, user, detail, time:ts};
+  accessLog.unshift(entry);
+  if (accessLog.length > 500) accessLog.pop();
+  localStorage.setItem("scp_log_v4", JSON.stringify(accessLog));
+  pushLogToFirebase(entry);
   refreshLog();
 }
 
 // ── TOAST ──
 let toastT;
-function showToast(msg,type="ok") {
-  const t=document.getElementById("toast"); t.textContent=msg; t.className="show toast-"+type;
-  clearTimeout(toastT); toastT=setTimeout(()=>{t.className="";},3500);
+function showToast(msg, type="ok") {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "show toast-" + type;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.className = ""; }, 3500);
 }
 
 // ── INIT ──
 function initStock() {
-  ALL.forEach(a=>{stock[a.id]=a.def;});
+  ALL.forEach(a => { stock[a.id] = a.def; });
   try {
-    const s=localStorage.getItem("scp_stock_v4"); if(s) Object.assign(stock,JSON.parse(s));
-    const l=localStorage.getItem("scp_log_v4"); if(l) accessLog=JSON.parse(l);
-  } catch(e){}
-  loadFirebaseConfig();
+    const s = localStorage.getItem("scp_stock_v4"); if(s) Object.assign(stock, JSON.parse(s));
+    const l = localStorage.getItem("scp_log_v4");   if(l) accessLog = JSON.parse(l);
+  } catch(e) {}
+}
+
+function setSyncStatus(cls, txt) {
+  const el = document.getElementById("sync-status"); if(el) { el.className = cls; el.textContent = txt; }
 }
 
 // ── LOGIN ──
-document.getElementById("login-pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
-document.getElementById("login-user").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("login-pass").focus();});
+document.getElementById("login-pass").addEventListener("keydown", e => { if(e.key==="Enter") doLogin(); });
+document.getElementById("login-user").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("login-pass").focus(); });
 
 function doLogin() {
-  const user=document.getElementById("login-user").value.trim();
-  const pass=document.getElementById("login-pass").value;
-  const err=document.getElementById("login-error");
-  if(!user){err.textContent="Informe seu nome de usuário.";return;}
-
-  let level=null;
-  if      (pass===PASS_O5)       level="o5";       // O5 / admin — mesma senha
-  else if (pass===PASS_MNESTIC)  level="mnestic";
-  else if (pass===PASS_AMNESTIC) level="amnestic";
-
-  if(level) {
-    currentUser=user; accessLevel=level; err.textContent="";
+  const user = document.getElementById("login-user").value.trim();
+  const pass = document.getElementById("login-pass").value;
+  const err  = document.getElementById("login-error");
+  if (!user) { err.textContent = "Informe seu nome de usuário."; return; }
+  let level = null;
+  if      (pass === PASS_ADMIN)    level = "admin";
+  else if (pass === PASS_O5)       level = "o5";
+  else if (pass === PASS_MNESTIC)  level = "mnestic";
+  else if (pass === PASS_AMNESTIC) level = "amnestic";
+  if (level) {
+    currentUser = user; accessLevel = level; err.textContent = "";
     launchApp();
-    const icons={amnestic:"✅",mnestic:"⬡",o5:"🔑"};
-    sendWebhook(`${icons[level]||"✅"} **${user}** entrou no sistema (${level.toUpperCase()}).`);
-    addLog(level==="o5"?"admin":"enter", user, `Login — nível ${level}`);
+    const icons  = {amnestic:"✅", mnestic:"⬡", o5:"🔑", admin:"🔑"};
+    const labels = {amnestic:"AMNESTIC", mnestic:"MNESTIC", o5:"O5", admin:"ADMIN"};
+    sendWebhook(icons[level] + " **" + user + "** entrou no sistema (" + labels[level] + ").", DISCORD_WEBHOOK_LOGIN);
+    addLog(level==="admin"||level==="o5"?"admin":"enter", user, "Login — nível " + labels[level]);
   } else {
-    err.textContent="Senha inválida. Acesso negado.";
-    sendWebhook(`❌ **${user}** tentou entrar sem sucesso.`);
-    addLog("fail",user||"?","Tentativa de login com senha incorreta");
-    document.getElementById("login-pass").value="";
+    err.textContent = "Senha inválida. Acesso negado.";
+    sendWebhook("❌ **" + user + "** tentou entrar sem sucesso.", DISCORD_WEBHOOK_LOGIN);
+    addLog("fail", user||"?", "Tentativa de login com senha incorreta");
+    document.getElementById("login-pass").value = "";
   }
 }
 
 function doLogout() {
   clearEnnuiAlert();
-  currentUser=null; accessLevel=null;
-  document.getElementById("app").style.display="none";
-  document.getElementById("login-screen").style.display="flex";
-  document.getElementById("login-user").value="";
-  document.getElementById("login-pass").value="";
-  document.getElementById("login-error").textContent="";
+  stopEnnuiEffects();
+  stopRealtimeSync();
+  currentUser = null; accessLevel = null; ennuiSessionAuth = false;
+  document.getElementById("app").style.display = "none";
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("login-user").value = "";
+  document.getElementById("login-pass").value = "";
+  document.getElementById("login-error").textContent = "";
+  resetEnnuiGate();
 }
 
 function launchApp() {
-  document.getElementById("login-screen").style.display="none";
-  document.getElementById("app").style.display="flex";
-
-  // Badge
-  const badge=document.getElementById("header-user-badge");
-  const badgeLabels={amnestic:"Amnésticos",mnestic:"Mnésticos",o5:"O5 / Admin"};
-  badge.textContent=`${currentUser} [${badgeLabels[accessLevel]||accessLevel}]`;
-  const badgeCls={amnestic:"badge-amnestic",mnestic:"badge-mnestic",o5:"badge-o5"};
-  badge.className="user-badge "+(badgeCls[accessLevel]||"");
-
-  document.getElementById("ennui-operator").textContent=currentUser;
-  buildNav();
-  renderAll();
-  refreshLog();
-
-  // First tab
-  const firstTab = {amnestic:"inventory",mnestic:"mnestic",o5:"inventory"}[accessLevel]||"inventory";
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("app").style.display = "flex";
+  const badge  = document.getElementById("header-user-badge");
+  const labels = {amnestic:"Amnésticos", mnestic:"Mnésticos", o5:"O5", admin:"Admin"};
+  badge.textContent = currentUser + " [" + (labels[accessLevel]||accessLevel) + "]";
+  const cls = {amnestic:"badge-amnestic", mnestic:"badge-mnestic", o5:"badge-o5", admin:"badge-admin"};
+  badge.className = "user-badge " + (cls[accessLevel]||"");
+  document.getElementById("ennui-operator").textContent = currentUser;
+  buildNav(); renderAll(); refreshLog();
+  const firstTab = {amnestic:"inventory", mnestic:"mnestic", o5:"inventory", admin:"inventory"}[accessLevel]||"inventory";
   switchTab(firstTab);
-
-  if(fbUrl) loadGlobalStock();
-  else setSyncStatus("","— Armazenamento local (configure Firebase no painel Admin)");
-  if(accessLevel==="o5") loadSetupInputs();
+  loadVolSettings();
+  setSyncStatus("syncing", "⟳ Carregando estoque global...");
+  loadGlobalStock().then(() => startRealtimeListener());
+  if (accessLevel === "admin") loadGlobalLog();
 }
 
 // ── NAV ──
 function buildNav() {
-  const nav=document.getElementById("nav-tabs");
-  nav.innerHTML="";
-  const tabs=[];
-  if(accessLevel==="amnestic"||accessLevel==="o5") tabs.push({id:"inventory",label:"Estoque",cls:""});
-  if(accessLevel==="mnestic"||accessLevel==="o5")  tabs.push({id:"mnestic", label:"⬡ Mnésticos",cls:"tab-mnestic"});
-  if(accessLevel==="o5")                           tabs.push({id:"ennui",   label:"⚠ PROTOCOLO ENNUI ⚠",cls:"tab-ennui"});
-  if(accessLevel==="o5")                           tabs.push({id:"admin",   label:"⚙ Admin",cls:""});
-  tabs.forEach(t=>{
-    const btn=document.createElement("button");
-    btn.className="nav-tab "+(t.cls||"");
-    btn.id="tab-"+t.id;
-    btn.textContent=t.label;
-    btn.onclick=()=>switchTab(t.id);
+  const nav = document.getElementById("nav-tabs"); nav.innerHTML = "";
+  const tabs = [];
+  if (accessLevel==="amnestic"||accessLevel==="o5"||accessLevel==="admin") tabs.push({id:"inventory",label:"Estoque",cls:""});
+  if (accessLevel==="mnestic"||accessLevel==="o5"||accessLevel==="admin")  tabs.push({id:"mnestic",label:"⬡ Mnésticos",cls:"tab-mnestic"});
+  if (accessLevel==="o5"||accessLevel==="admin")  tabs.push({id:"ennui",label:"⚠ PROTOCOLO ENNUI ⚠",cls:"tab-ennui"});
+  if (accessLevel==="admin") tabs.push({id:"admin",label:"⚙ Admin",cls:""});
+  tabs.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "nav-tab " + (t.cls||""); btn.id = "tab-" + t.id;
+    btn.textContent = t.label; btn.onclick = () => switchTab(t.id);
     nav.appendChild(btn);
   });
 }
 
 function switchTab(tab) {
-  ["inventory","mnestic","ennui","admin"].forEach(t=>{
+  ["inventory","mnestic","ennui","admin"].forEach(t => {
     const el=document.getElementById("content-"+t); if(el) el.style.display="none";
     const btn=document.getElementById("tab-"+t); if(btn) btn.classList.remove("active");
   });
   const el=document.getElementById("content-"+tab); if(el) el.style.display="block";
   const btn=document.getElementById("tab-"+tab); if(btn) btn.classList.add("active");
-  if(tab==="admin") renderAdminRestock();
+  if (tab==="admin") { renderAdminRestock(); loadGlobalLog(); }
 }
 
-// ── ENNUI ──
-function activateEnnui() {
-  const btn=document.getElementById("ennui-activate-btn");
-  btn.disabled=true;
-  addLog("ennui",currentUser,"⚠ PROTOCOLO ENNUI ATIVADO");
-  sendWebhook(`@everyone\n🟠🟠🟠 **PROTOCOLO ENNUI ATIVADO** 🟠🟠🟠\n⚠ **Operador:** \`${currentUser}\`\n⚠ **Status:** ATIVO — 10 minutos de transmissão iniciados\n⚠ Todos os agentes: verifiquem protocolo de resposta antimemética IMEDIATAMENTE.`);
-  ennuiCount=1;
-  ennuiInterval=setInterval(()=>{
-    ennuiCount++;
-    sendWebhook(`🔴 **[ALERTA ENNUI ${ennuiCount}/20]** — Protocolo Ennui **ATIVO**. Operador: \`${currentUser}\` | Agentes de campo: verifiquem protocolo antimemético IMEDIATAMENTE.`);
-    if(ennuiCount>=20) clearEnnuiAlert();
-  },30000);
+// ── ENNUI AUTH ──
+function tryEnnuiAuth() {
+  if (ennuiBrowserBlocked) {
+    document.getElementById("ennui-auth-error").textContent = "ACESSO PERMANENTEMENTE BLOQUEADO NESTE NAVEGADOR.";
+    return;
+  }
+  const discord = document.getElementById("ennui-discord").value.trim();
+  const reason  = document.getElementById("ennui-reason").value.trim();
+  const pass    = document.getElementById("ennui-pass").value;
+  const errEl   = document.getElementById("ennui-auth-error");
+  if (!discord) { errEl.textContent="[ Fator I ] Nome do Discord obrigatório."; return; }
+  if (!reason||reason.length<10) { errEl.textContent="[ Fator II ] Motivo insuficiente (mínimo 10 caracteres)."; return; }
+  if (!pass) { errEl.textContent="[ Fator III ] Senha obrigatória."; return; }
+  const now = Date.now();
+  if (ennuiCooldownUntil > now) {
+    const rem = Math.ceil((ennuiCooldownUntil - now) / 1000);
+    const m = Math.floor(rem/60), s = rem%60;
+    errEl.textContent = "PROTOCOLO EM COOLDOWN — " + m + ":" + String(s).padStart(2,"0") + " RESTANTES.";
+    return;
+  }
+  if (pass === PASS_ENNUI_ACTIVATE) {
+    errEl.textContent = "";
+    ennuiSessionAuth = true;
+    ennuiWrongAttempts = 0;
+    document.getElementById("ennui-auth-gate").style.display      = "none";
+    document.getElementById("ennui-activate-panel").style.display = "block";
+    sendWebhook("☣ **[PROTOCOLO ENNUI]** **" + currentUser + "** (Discord: `" + discord + "`) autenticou acesso.\n> **Motivo:** " + reason, DISCORD_WEBHOOK_ENNUI);
+    addLog("ennui", currentUser, "Auth Ennui concedida — Discord: " + discord + " — Motivo: " + reason);
+    showToast("Acesso ao Protocolo Ennui concedido.", "ok");
+  } else {
+    ennuiWrongAttempts++;
+    if (ennuiWrongAttempts >= 2) {
+      ennuiBrowserBlocked = true;
+      errEl.textContent = "BLOQUEADO PERMANENTEMENTE. INCIDENTE REPORTADO AO CONSELHO O5.";
+      sendWebhook("🚨 **[SEGURANÇA ENNUI]** **" + currentUser + "** (Discord: `" + discord + "`) BLOQUEADO após 2 tentativas incorretas. Navegador bloqueado permanentemente.", DISCORD_WEBHOOK_ENNUI);
+      addLog("fail", currentUser, "BLOQUEADO — 2 tentativas incorretas no Ennui — Discord: " + discord);
+      ["ennui-discord","ennui-reason","ennui-pass"].forEach(id=>{
+        const el=document.getElementById(id); if(el) el.disabled=true;
+      });
+      const authBtn = document.querySelector(".ennui-auth-btn"); if(authBtn) authBtn.disabled=true;
+    } else {
+      errEl.textContent = "CREDENCIAL INVÁLIDA. ACESSO NEGADO. (" + ennuiWrongAttempts + "/2 tentativas — próxima bloqueará este navegador)";
+      sendWebhook("🔒 **[PROTOCOLO ENNUI]** **" + currentUser + "** (Discord: `" + discord + "`) tentou acessar sem credencial válida. Tentativa " + ennuiWrongAttempts + "/2.\n> **Motivo declarado:** " + reason, DISCORD_WEBHOOK_ENNUI);
+      addLog("fail", currentUser, "Acesso Ennui negado (" + ennuiWrongAttempts + "/2) — Discord: " + discord);
+    }
+    document.getElementById("ennui-pass").value = "";
+  }
+}
 
-  // 15s blackout then restore
-  const blackout=document.getElementById("blackout");
-  blackout.classList.add("active");
-  setTimeout(()=>{
-    blackout.classList.remove("active");
-    btn.disabled=false;
-  },15000);
+function resetEnnuiGate() {
+  ennuiSessionAuth = false;
+  const gate=document.getElementById("ennui-auth-gate");       if(gate)  gate.style.display="block";
+  const panel=document.getElementById("ennui-activate-panel"); if(panel) panel.style.display="none";
+  ["ennui-discord","ennui-pass"].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=""; });
+  const r=document.getElementById("ennui-reason"); if(r) r.value="";
+  const er=document.getElementById("ennui-auth-error"); if(er) er.textContent="";
+}
+
+// ── ENNUI ACTIVATE ──
+function activateEnnui() {
+  const btn = document.getElementById("ennui-activate-btn"); btn.disabled = true;
+  addLog("ennui", currentUser, "⚠ PROTOCOLO ENNUI ATIVADO");
+  sendWebhook("@everyone\n🟠🟠🟠 **PROTOCOLO ENNUI ATIVADO** 🟠🟠🟠\n⚠ **Operador:** `" + currentUser + "`\n⚠ **Status:** ATIVO — 10 minutos de transmissão iniciados\n⚠ Todos os agentes: verifiquem protocolo antimemético IMEDIATAMENTE.", DISCORD_WEBHOOK_ENNUI);
+
+  ennuiCooldownUntil = Date.now() + 10 * 60 * 1000;
+
+  // Atualiza status admin
+  const statusEl = document.getElementById("ennui-admin-status");
+  if (statusEl) statusEl.textContent = "⚠ PROTOCOLO ATIVO — operador: " + currentUser;
+
+  // Áudio Ennui (iniciador)
+  const ennuiAudio = new Audio("https://scp-sandbox-3.wdfiles.com/local--files/o5-9-novareth/MemeticAgentENNUI");
+  ennuiAudio.volume = volEnnui;
+  ennuiAudio.play().catch(()=>{});
+
+  // Sirene visual
+  const siren = document.getElementById("ennui-siren");
+  siren.classList.add("active");
+  siren.querySelector(".siren-left").classList.add("go");
+  siren.querySelector(".siren-right").classList.add("go");
+
+  // Countdown overlay após 1.3s
+  setTimeout(() => {
+    document.getElementById("ennui-countdown-overlay").classList.add("active");
+    startEnnuiCountdown(10 * 60);
+  }, 1300);
+
+  // Grava estado no Firebase para outros dispositivos reagirem
+  fbPut("/scp_ennui_active", {
+    active: true,
+    operator: currentUser,
+    startedAt: Date.now(),
+    endsAt: Date.now() + 10 * 60 * 1000
+  }).catch(()=>{});
+
+  // Loop de webhooks (20 mensagens, 30s de intervalo)
+  ennuiCount = 1;
+  ennuiInterval = setInterval(() => {
+    ennuiCount++;
+    sendWebhook("🔴 **[ALERTA ENNUI " + ennuiCount + "/20]** — Protocolo Ennui **ATIVO**. Operador: `" + currentUser + "` | Verifiquem protocolo antimemético IMEDIATAMENTE.", DISCORD_WEBHOOK_ENNUI);
+    if (ennuiCount >= 20) clearEnnuiAlert();
+  }, 30000);
+
+  // Alarme também no dispositivo iniciador
+  startAlarmLoop();
+}
+
+function startEnnuiCountdown(seconds) {
+  if (ennuiCountdownTimer) { clearInterval(ennuiCountdownTimer); ennuiCountdownTimer = null; }
+  let remaining = seconds;
+  function update() {
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    const el = document.getElementById("ennui-countdown-timer");
+    if (el) el.textContent = m + ":" + String(s).padStart(2,"0");
+    const cd = document.getElementById("ennui-cooldown-display");
+    if (cd) cd.textContent = "Protocolo ativo — cooldown: " + m + ":" + String(s).padStart(2,"0");
+    if (remaining <= 0) {
+      clearInterval(ennuiCountdownTimer);
+      ennuiCountdownTimer = null;
+      stopEnnuiEffects();
+      return;
+    }
+    remaining--;
+  }
+  update();
+  ennuiCountdownTimer = setInterval(update, 1000);
+}
+
+function startAlarmLoop() {
+  stopAlarmLoop();
+  function playAlarm() {
+    alarmAudio = new Audio("https://scp-sandbox-3.wdfiles.com/local--files/o5-9-novareth/alarm");
+    alarmAudio.volume = volAlarm;
+    alarmAudio.play().catch(()=>{});
+  }
+  playAlarm();
+  alarmInterval = setInterval(playAlarm, 4000);
+}
+
+function stopAlarmLoop() {
+  if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+  if (alarmAudio) { try { alarmAudio.pause(); } catch(e){} alarmAudio = null; }
+}
+
+// FIX: stopEnnuiEffects agora limpa ennuiCountdownTimer e re-habilita o botão
+function stopEnnuiEffects() {
+  // Para countdown
+  if (ennuiCountdownTimer) { clearInterval(ennuiCountdownTimer); ennuiCountdownTimer = null; }
+  // Esconde sirene
+  const siren = document.getElementById("ennui-siren");
+  if (siren) { siren.classList.remove("active"); siren.querySelector(".siren-left").classList.remove("go"); siren.querySelector(".siren-right").classList.remove("go"); }
+  // Esconde countdown
+  const ov = document.getElementById("ennui-countdown-overlay"); if(ov) ov.classList.remove("active");
+  // Esconde banner
+  const banner = document.getElementById("ennui-alert-banner"); if(banner) banner.classList.remove("active");
+  // Para alarme
+  stopAlarmLoop();
+  // Limpa display de cooldown
+  const cd = document.getElementById("ennui-cooldown-display"); if(cd) cd.textContent = "";
+  // Re-habilita botão
+  const btn = document.getElementById("ennui-activate-btn"); if(btn) btn.disabled = false;
+  // Limpa estado no Firebase
+  fbPut("/scp_ennui_active", {active:false}).catch(()=>{});
 }
 
 function clearEnnuiAlert() {
-  if(ennuiInterval){clearInterval(ennuiInterval);ennuiInterval=null;}
+  if (ennuiInterval) { clearInterval(ennuiInterval); ennuiInterval = null; }
+}
+
+// ── FIX: adminResetEnnui() agora existe e funciona corretamente ──
+function adminResetEnnui() {
+  if (!confirm("Cancelar o Protocolo Ennui? Isso encerrará a transmissão e os efeitos em todos os dispositivos.")) return;
+  clearEnnuiAlert();
+  stopEnnuiEffects();
+  ennuiCooldownUntil = 0; // Admin pode zerar o cooldown
+  const statusEl = document.getElementById("ennui-admin-status");
+  if (statusEl) statusEl.textContent = "Protocolo cancelado por " + currentUser + " às " + new Date().toLocaleTimeString("pt-BR") + ".";
+  addLog("admin", currentUser, "⛔ Protocolo Ennui CANCELADO pelo administrador");
+  sendWebhook("⛔ **[PROTOCOLO ENNUI CANCELADO]** Administrador `" + currentUser + "` encerrou o protocolo manualmente.", DISCORD_WEBHOOK_ENNUI);
+  showToast("Protocolo Ennui cancelado.", "ok");
+}
+
+function setVol(type, val) {
+  const pct = parseInt(val);
+  if (type === "ennui") {
+    volEnnui = pct / 100;
+    const el = document.getElementById("vol-ennui-val"); if(el) el.textContent = pct + "%";
+    localStorage.setItem("scp_vol_ennui", pct);
+  } else {
+    volAlarm = pct / 100;
+    const el = document.getElementById("vol-alarm-val"); if(el) el.textContent = pct + "%";
+    localStorage.setItem("scp_vol_alarm", pct);
+  }
+}
+
+function loadVolSettings() {
+  const ve = localStorage.getItem("scp_vol_ennui");
+  const va = localStorage.getItem("scp_vol_alarm");
+  if (ve !== null) {
+    volEnnui = parseInt(ve)/100;
+    const sl=document.getElementById("vol-ennui"); if(sl) sl.value=ve;
+    const vl=document.getElementById("vol-ennui-val"); if(vl) vl.textContent=ve+"%";
+  }
+  if (va !== null) {
+    volAlarm = parseInt(va)/100;
+    const sl=document.getElementById("vol-alarm"); if(sl) sl.value=va;
+    const vl=document.getElementById("vol-alarm-val"); if(vl) vl.textContent=va+"%";
+  }
 }
 
 // ── RENDER ──
 function renderAll() {
-  document.getElementById("shelf-grid-amnestic").innerHTML=AMNESTICS.map(a=>cardHTML(a,false)).join("");
-  document.getElementById("shelf-grid-mnestic").innerHTML=MNESTICS.map(a=>cardHTML(a,true)).join("");
+  document.getElementById("shelf-grid-amnestic").innerHTML = AMNESTICS.map(a => cardHTML(a,false)).join("");
+  document.getElementById("shelf-grid-mnestic").innerHTML  = MNESTICS.map(a  => cardHTML(a,true)).join("");
 }
 
-function cardHTML(a,isMnestic) {
-  const qty=stock[a.id]??0;
-  const sc=qty===0?"stock-empty":qty<=5?"stock-warn":"stock-ok";
-  const sl=qty===0?"SEM ESTOQUE":`${qty} ${a.unit}`;
-  const MAX=30;
-  let vials="";
-  if(qty===0) vials=`<div class="empty-shelf">— VAZIO —</div>`;
+function cardHTML(a, isMnestic) {
+  const qty = stock[a.id] ?? 0;
+  const sc  = qty===0?"stock-empty":qty<=5?"stock-warn":"stock-ok";
+  const sl  = qty===0?"SEM ESTOQUE":qty+" "+a.unit;
+  const MAX = 30; let vials = "";
+  if (qty===0) vials=`<div class="empty-shelf">— VAZIO —</div>`;
   else {
     const n=Math.min(qty,MAX);
     for(let i=0;i<n;i++) vials+=`<div class="vial" style="background:${a.color};border-color:${a.stripe};"></div>`;
     if(qty>MAX) vials+=`<div style="font-size:10px;color:#555;align-self:center;padding-left:4px">+${qty-MAX}</div>`;
   }
-  let cls=a.ennui?" ennui-card":a.fatal?" fatal-card":isMnestic?" mnestic-card":"";
-  return `<div class="amnestic-card${cls}" id="card-${a.id}">
+  const extraCls = a.fatal?" fatal-card":isMnestic?" mnestic-card":"";
+  // FIX: cooldown já ativo ao renderizar os cards
+  const onCooldown = globalCooldownUntil > Date.now();
+  const btnDisabled = qty===0 || onCooldown ? "disabled" : "";
+  return `<div class="amnestic-card${extraCls}" id="card-${a.id}">
     <div class="card-header">
       <div class="card-class" style="color:${a.stripe}">${a.name}</div>
       <div class="card-name">${a.codename}<br><small style="color:#444">${a.cl}</small></div>
@@ -648,60 +1206,51 @@ function cardHTML(a,isMnestic) {
       <div class="stock-info">Disponível: <span class="stock-count ${sc}" id="sl-${a.id}">${sl}</span></div>
       <div class="take-controls">
         <input class="take-input" type="number" min="1" max="${qty}" value="1" id="qty-${a.id}">
-        <button class="take-btn" id="btn-${a.id}" ${qty===0?"disabled":""} onclick="takeItem('${a.id}')">RETIRAR<div class="cooldown-bar" id="cd-${a.id}" style="width:0"></div></button>
+        <button class="take-btn${onCooldown?" on-cooldown":""}" id="btn-${a.id}" ${btnDisabled} onclick="takeItem('${a.id}')">RETIRAR<div class="cooldown-bar" id="cd-${a.id}" style="width:0"></div></button>
       </div>
     </div>
   </div>`;
 }
 
-// ── COOLDOWN GLOBAL (20s entre QUALQUER retirada) ──
-const COOLDOWN_MS=20000;
-const cdTimers={};
+// ── COOLDOWN (20s global) ──
+const COOLDOWN_MS = 20000;
+const cdTimers = {};
 
 function takeItem(id) {
-  const a=ALL.find(x=>x.id===id); if(!a) return;
-  const input=document.getElementById("qty-"+id);
-  const qty=parseInt(input.value)||1;
-  if(qty<1){showToast("Quantidade inválida.","err");return;}
-  if(qty>(stock[id]??0)){showToast("Estoque insuficiente.","warn");return;}
-
-  // Verifica cooldown global
-  const now=Date.now();
-  if(globalCooldownUntil>now) {
+  const a = ALL.find(x=>x.id===id); if(!a) return;
+  const qtyInput = parseInt((document.getElementById("qty-"+id)||{}).value)||1;
+  // FIX: valida contra o estoque real, não apenas o atributo max do input
+  const currentStock = stock[id] ?? 0;
+  if (qtyInput < 1) { showToast("Quantidade inválida.","err"); return; }
+  if (qtyInput > currentStock) { showToast("Estoque insuficiente.","warn"); return; }
+  const now = Date.now();
+  if (globalCooldownUntil > now) {
     const rem=Math.ceil((globalCooldownUntil-now)/1000);
-    showToast(`Aguarde ${rem}s antes da próxima retirada.`,"warn");
-    return;
+    showToast("Aguarde "+rem+"s antes da próxima retirada.","warn"); return;
   }
-
-  stock[id]=(stock[id]??0)-qty;
-  saveGlobalStock();
+  stock[id] = currentStock - qtyInput;
+  patchStockItem(id, stock[id]);
   refreshCard(id);
-  sendWebhook(`📦 **${currentUser}** retirou **${qty} ${a.unit}** de **${a.name} (${a.codename})**.`);
-  addLog("take",currentUser,`Retirou ${qty} ${a.unit} de ${a.name}`);
-  showToast(`${qty} ${a.unit} de ${a.name} retirado(s).`,"ok");
-  if(accessLevel==="o5") renderAdminRestock();
-
-  // Inicia cooldown GLOBAL — bloqueia TODOS os botões
-  globalCooldownUntil=now+COOLDOWN_MS;
+  sendWebhook("📦 **"+currentUser+"** retirou **"+qtyInput+" "+a.unit+"** de **"+a.name+" ("+a.codename+")**.");
+  addLog("take",currentUser,"Retirou "+qtyInput+" "+a.unit+" de "+a.name);
+  showToast(qtyInput+" "+a.unit+" de "+a.name+" retirado(s).","ok");
+  if (accessLevel==="admin") renderAdminRestock();
+  globalCooldownUntil = now + COOLDOWN_MS;
   startGlobalCooldownUI();
 }
 
 function startGlobalCooldownUI() {
-  // Desabilita todos os botões de retirada e mostra barra de progresso
   ALL.forEach(a=>{
     const btn=document.getElementById("btn-"+a.id);
     const bar=document.getElementById("cd-"+a.id);
     if(!btn) return;
-    btn.disabled=true;
-    btn.classList.add("on-cooldown");
+    btn.disabled=true; btn.classList.add("on-cooldown");
     if(bar) bar.style.width="100%";
     if(btn.childNodes[0]) btn.childNodes[0].nodeValue="20s ";
   });
-
-  // Limpa timers anteriores
-  if(cdTimers._global) clearInterval(cdTimers._global);
+  if(cdTimers._g) clearInterval(cdTimers._g);
   let elapsed=0;
-  cdTimers._global=setInterval(()=>{
+  cdTimers._g=setInterval(()=>{
     elapsed+=500;
     const pct=Math.max(0,100-(elapsed/COOLDOWN_MS)*100);
     const rem=Math.max(0,Math.ceil((COOLDOWN_MS-elapsed)/1000));
@@ -709,10 +1258,10 @@ function startGlobalCooldownUI() {
       const btn=document.getElementById("btn-"+a.id);
       const bar=document.getElementById("cd-"+a.id);
       if(bar) bar.style.width=pct+"%";
-      if(btn&&btn.childNodes[0]) btn.childNodes[0].nodeValue=rem>0?`${rem}s `:"RETIRAR";
+      if(btn&&btn.childNodes[0]) btn.childNodes[0].nodeValue=rem>0?rem+"s ":"RETIRAR";
     });
-    if(elapsed>=COOLDOWN_MS) {
-      clearInterval(cdTimers._global);
+    if(elapsed>=COOLDOWN_MS){
+      clearInterval(cdTimers._g);
       ALL.forEach(a=>{
         const btn=document.getElementById("btn-"+a.id);
         const bar=document.getElementById("cd-"+a.id);
@@ -727,7 +1276,7 @@ function refreshCard(id) {
   const a=ALL.find(x=>x.id===id); if(!a) return;
   const qty=stock[id]??0;
   const sc=qty===0?"stock-empty":qty<=5?"stock-warn":"stock-ok";
-  const sl=qty===0?"SEM ESTOQUE":`${qty} ${a.unit}`;
+  const sl=qty===0?"SEM ESTOQUE":qty+" "+a.unit;
   const shelf=document.getElementById("shelf-"+id);
   if(shelf){
     const MAX=30; let v="";
@@ -737,7 +1286,9 @@ function refreshCard(id) {
   }
   const lbl=document.getElementById("sl-"+id); if(lbl){lbl.textContent=sl;lbl.className="stock-count "+sc;}
   const inp=document.getElementById("qty-"+id); if(inp) inp.max=qty;
-  // não mexe nos botões aqui — o cooldown cuida disso globalmente
+  // FIX: respeita cooldown ativo ao atualizar estado do botão
+  const btn=document.getElementById("btn-"+id);
+  if(btn && !btn.classList.contains("on-cooldown")) btn.disabled = qty===0;
 }
 
 // ── ADMIN RESTOCK ──
@@ -759,9 +1310,11 @@ function doRestock(id) {
   const v=parseInt((document.getElementById("rq-"+id)||{}).value)||0;
   if(v<1){showToast("Quantidade inválida.","err");return;}
   stock[id]=(stock[id]??0)+v;
-  saveGlobalStock(); renderAdminRestock(); renderAll();
-  addLog("admin",currentUser,`Re-estocou ${v} ${a.unit} de ${a.name}`);
-  showToast(`+${v} ${a.unit} adicionados a ${a.name}`,"ok");
+  patchStockItem(id, stock[id]);
+  renderAdminRestock(); renderAll();
+  addLog("admin",currentUser,"Re-estocou "+v+" "+a.unit+" de "+a.name);
+  sendWebhook("🔄 **[RE-ESTOQUE]** **"+currentUser+"** adicionou **"+v+" "+a.unit+"** a **"+a.name+" ("+a.codename+")**. Novo estoque: **"+stock[id]+" "+a.unit+"**.");
+  showToast("+"+v+" "+a.unit+" adicionados a "+a.name,"ok");
 }
 
 // ── LOG ──
@@ -770,7 +1323,11 @@ function refreshLog() {
   if(!accessLog.length){
     tbody.innerHTML=`<tr><td colspan="3" style="color:#333;text-align:center;padding:20px;font-size:11px;text-transform:uppercase;letter-spacing:2px">Nenhum registro</td></tr>`;return;
   }
-  const map={enter:["log-enter","✅"],take:["log-take","📦"],fail:["log-fail","❌"],admin:["log-admin","⚙"],ennui:["log-ennui","⚠"],amnestic:["log-enter","✅"],mnestic:["log-enter","⬡"],o5:["log-admin","🔑"]};
+  const map={
+    enter:["log-enter","✅"],take:["log-take","📦"],fail:["log-fail","❌"],
+    admin:["log-admin","⚙"],ennui:["log-ennui","⚠"],
+    amnestic:["log-enter","✅"],mnestic:["log-enter","⬡"],o5:["log-admin","🔑"],
+  };
   tbody.innerHTML=accessLog.map(e=>{
     const[cls,icon]=map[e.type]||["","•"];
     return `<tr><td class="log-time">${e.time}</td><td style="font-weight:700">${e.user}</td><td class="${cls}">${icon} ${e.detail}</td></tr>`;
@@ -778,7 +1335,7 @@ function refreshLog() {
 }
 
 function clearLog() {
-  if(!confirm("Limpar todo o histórico?")) return;
+  if(!confirm("Limpar histórico local? (O histórico no Firebase não é afetado.)")) return;
   accessLog=[];
   localStorage.setItem("scp_log_v4","[]");
   refreshLog();
@@ -787,5 +1344,5 @@ function clearLog() {
 // ── START ──
 initStock();
 </script>
-</body>
-</html>
+
+</body></html>
